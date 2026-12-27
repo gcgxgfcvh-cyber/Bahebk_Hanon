@@ -12,11 +12,13 @@
       --void: #050406;
       --burgundy: #5e0d22;
       --burgundy-bright: #8d1534;
-      --burgundy-glow: rgba(141, 21, 52, 0.52);
+      --burgundy-muted: #4b0d1e;
+      --burgundy-glow: rgba(141, 21, 52, 0.45);
       --ivory: #f8f5f0;
       --ivory-soft: rgba(248, 245, 240, 0.72);
-      --ivory-border: rgba(248, 245, 240, 0.2);
       --white-glow: rgba(255, 255, 255, 0.85);
+      --star-pale: #fff6b3;
+      --star-glow: rgba(255, 246, 179, 0.85);
       --bg-card: rgba(14, 7, 10, 0.92);
     }
 
@@ -48,15 +50,15 @@
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.38;
+      opacity: 0.35;
       background:
         radial-gradient(circle at 50% 22%, var(--burgundy-glow), transparent 55%),
-        radial-gradient(circle at 80% 78%, rgba(94, 13, 34, 0.34), transparent 60%);
+        radial-gradient(circle at 80% 78%, rgba(94, 13, 34, 0.32), transparent 60%);
       transition: opacity 0.9s ease;
     }
 
     body.lit .light-overlay {
-      opacity: 0.95;
+      opacity: 0.8;
     }
 
     .hearts-bg {
@@ -77,8 +79,8 @@
     }
 
     body.lit .bg-heart {
-      color: rgba(255, 255, 255, 0.45);
-      filter: drop-shadow(0 0 14px var(--burgundy-glow));
+      color: rgba(255, 246, 179, 0.38);
+      filter: drop-shadow(0 0 12px var(--burgundy-glow));
     }
 
     @keyframes floatUp {
@@ -115,9 +117,9 @@
     }
 
     body.lit header {
-      background: linear-gradient(155deg, rgba(141, 21, 52, 0.42), rgba(255, 255, 255, 0.06));
-      border-color: rgba(255, 255, 255, 0.65);
-      box-shadow: 0 0 65px var(--burgundy-glow), 0 0 32px rgba(255, 255, 255, 0.16);
+      background: linear-gradient(155deg, rgba(110, 16, 40, 0.36), rgba(14, 7, 10, 0.9));
+      border-color: rgba(248, 245, 240, 0.42);
+      box-shadow: 0 0 48px var(--burgundy-glow);
     }
 
     .names {
@@ -142,9 +144,10 @@
     }
 
     .subtitle {
-      margin-top: 10px;
+      margin-top: 12px;
       color: var(--ivory-soft);
-      font-size: 1.05rem;
+      font-family: 'Amiri', serif;
+      font-size: 1.4rem;
     }
 
     .section-title {
@@ -172,21 +175,22 @@
       overflow: hidden;
       transition: all 0.45s ease;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72), 0 0 22px rgba(94, 13, 34, 0.22);
-      filter: brightness(0.78);
+      filter: brightness(0.82);
     }
 
     .poem-card:hover {
-      filter: brightness(1);
-      border-color: rgba(255, 255, 255, 0.48);
-      box-shadow: 0 0 32px var(--burgundy-glow);
+      filter: brightness(0.98);
+      border-color: rgba(248, 245, 240, 0.42);
+      box-shadow: 0 0 26px rgba(94, 13, 34, 0.42);
       transform: translateY(-3px);
     }
 
+    /* إضاءة أهدأ وأريح للعين عند فتح القصيدة */
     .poem-card.revealed {
-      filter: brightness(1.06);
-      border-color: rgba(255, 255, 255, 0.85);
-      background: linear-gradient(160deg, var(--burgundy-bright), var(--burgundy) 60%, #130408 100%);
-      box-shadow: 0 0 38px var(--burgundy-glow), 0 0 24px rgba(255, 255, 255, 0.28);
+      filter: brightness(0.96);
+      border-color: rgba(248, 245, 240, 0.52);
+      background: linear-gradient(160deg, var(--burgundy-muted), #260912 62%, #0e0407 100%);
+      box-shadow: 0 0 28px rgba(94, 13, 34, 0.45), inset 0 0 22px rgba(248, 245, 240, 0.05);
     }
 
     .poem-meta {
@@ -195,14 +199,14 @@
       align-items: center;
       margin-bottom: 12px;
       font-size: 0.92rem;
-      color: var(--ivory);
+      color: var(--ivory-soft);
     }
 
     .badge {
       padding: 3px 10px;
       border-radius: 999px;
-      background: rgba(141, 21, 52, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(94, 13, 34, 0.36);
+      border: 1px solid rgba(248, 245, 240, 0.26);
       color: var(--ivory);
       font-size: 0.8rem;
     }
@@ -223,12 +227,12 @@
     .poem-body {
       display: none;
       font-family: 'Amiri', serif;
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       line-height: 2;
-      color: var(--ivory);
+      color: rgba(248, 245, 240, 0.92);
       text-align: center;
-      text-shadow: 0 0 16px rgba(255, 255, 255, 0.45);
-      animation: glowReveal 0.7s ease forwards;
+      text-shadow: 0 0 8px rgba(0, 0, 0, 0.65);
+      animation: glowReveal 0.65s ease forwards;
     }
 
     .poem-card.revealed .poem-cover { display: none; }
@@ -237,8 +241,8 @@
     @keyframes glowReveal {
       from {
         opacity: 0;
-        filter: blur(10px);
-        transform: scale(0.95);
+        filter: blur(8px);
+        transform: scale(0.97);
       }
       to {
         opacity: 1;
@@ -253,7 +257,7 @@
       z-index: 9999;
       font-size: 1.6rem;
       animation: burst 1.25s ease-out forwards;
-      filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.85));
+      filter: drop-shadow(0 0 12px rgba(255, 246, 179, 0.75));
     }
 
     @keyframes burst {
@@ -385,170 +389,73 @@
       box-shadow: 0 0 14px var(--white-glow);
     }
 
-    /* سماء النجوم التفاعلية لتجميع اسم "هنا" */
+    /* سماء سوداء مليانة نجوم صفراء فاتحة تشكل اسم "هنا" بالنجوم */
     .sky-section {
       margin-top: 64px;
     }
 
     .star-sky {
       position: relative;
-      min-height: 410px;
       border-radius: 28px;
-      padding: 28px 20px 34px;
+      padding: 24px 18px 28px;
       overflow: hidden;
-      background:
-        radial-gradient(circle at 50% 25%, rgba(141, 21, 52, 0.28), transparent 58%),
-        radial-gradient(circle at 18% 80%, rgba(94, 13, 34, 0.22), transparent 55%),
-        linear-gradient(180deg, #030205 0%, #090408 60%, #14050b 100%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 0 50px rgba(94, 13, 34, 0.38), inset 0 0 50px rgba(0, 0, 0, 0.85);
+      background: #020204;
+      border: 1px solid rgba(255, 246, 179, 0.24);
+      box-shadow: 0 0 48px rgba(0, 0, 0, 0.95), 0 0 36px rgba(94, 13, 34, 0.25);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 24px;
+      gap: 14px;
     }
 
-    .sky-stars-layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .tiny-star {
-      position: absolute;
-      border-radius: 50%;
-      background: #ffffff;
-      animation: twinkle var(--dur, 3.5s) ease-in-out infinite;
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
-    }
-
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.22; transform: scale(0.85); }
-      50% { opacity: 1; transform: scale(1.25); }
+    .sky-canvas {
+      width: 100%;
+      max-width: 780px;
+      height: 330px;
+      display: block;
+      cursor: pointer;
+      border-radius: 18px;
     }
 
     .sky-hint {
-      position: relative;
-      z-index: 2;
       color: var(--ivory-soft);
-      font-size: 1rem;
+      font-size: 0.98rem;
       text-align: center;
     }
 
-    .clickable-stars {
-      position: relative;
-      z-index: 2;
+    .sky-controls {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 18px;
-      padding: 8px 0;
-    }
-
-    .star-btn {
-      position: relative;
-      width: 74px;
-      height: 74px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.22), rgba(94, 13, 34, 0.45));
-      color: #ffffff;
-      font-size: 1.85rem;
-      cursor: pointer;
-      box-shadow: 0 0 22px rgba(255, 255, 255, 0.35), 0 0 38px var(--burgundy-glow);
-      animation: floatStar 3.8s ease-in-out infinite;
-      transition: transform 0.35s ease, opacity 0.4s ease, box-shadow 0.4s ease;
-    }
-
-    .star-btn:nth-child(2n) { animation-delay: -1.3s; }
-    .star-btn:nth-child(3n) { animation-delay: -2.4s; }
-
-    .star-btn:hover {
-      transform: scale(1.14);
-      box-shadow: 0 0 34px #ffffff, 0 0 55px var(--burgundy-glow);
-    }
-
-    .star-btn.collected {
-      opacity: 0.28;
-      transform: scale(0.86);
-      pointer-events: none;
-      box-shadow: none;
-    }
-
-    @keyframes floatStar {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-9px); }
-    }
-
-    .name-slots {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      gap: 16px;
+      gap: 12px;
       align-items: center;
-      justify-content: center;
-      direction: rtl;
-    }
-
-    .letter-slot {
-      width: 92px;
-      height: 102px;
-      border-radius: 22px;
-      border: 1.5px dashed rgba(255, 255, 255, 0.42);
-      background: rgba(5, 4, 6, 0.72);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Amiri', serif;
-      font-size: 3.4rem;
-      color: var(--ivory-soft);
-      box-shadow: inset 0 0 22px rgba(94, 13, 34, 0.35);
-      transition: all 0.55s ease;
-    }
-
-    .letter-slot.filled {
-      border-style: solid;
-      border-color: #ffffff;
-      color: #ffffff;
-      background: radial-gradient(circle, rgba(141, 21, 52, 0.55), rgba(5, 4, 6, 0.92));
-      text-shadow: 0 0 22px #ffffff, 0 0 42px var(--burgundy-glow);
-      box-shadow: 0 0 32px rgba(255, 255, 255, 0.65), 0 0 60px var(--burgundy-glow);
-      transform: scale(1.06);
     }
 
     .sky-status {
-      position: relative;
-      z-index: 2;
       font-family: 'Amiri', serif;
-      font-size: 1.45rem;
-      color: var(--ivory);
-      text-align: center;
-      min-height: 2.2rem;
-      text-shadow: 0 0 18px var(--burgundy-glow);
+      font-size: 1.35rem;
+      color: var(--star-pale);
+      text-shadow: 0 0 14px rgba(255, 246, 179, 0.45);
     }
 
-    .reset-sky-btn {
-      position: relative;
-      z-index: 2;
-      padding: 8px 22px;
+    .sky-btn {
+      padding: 8px 20px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      background: rgba(94, 13, 34, 0.45);
-      color: var(--ivory);
+      border: 1px solid rgba(255, 246, 179, 0.45);
+      background: rgba(94, 13, 34, 0.36);
+      color: var(--star-pale);
       font-family: 'Cairo', sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
       transition: 0.3s ease;
     }
 
-    .reset-sky-btn:hover {
-      background: rgba(141, 21, 52, 0.85);
-      box-shadow: 0 0 20px rgba(255, 255, 255, 0.35);
+    .sky-btn:hover {
+      background: rgba(141, 21, 52, 0.72);
+      box-shadow: 0 0 18px rgba(255, 246, 179, 0.35);
     }
 
-    /* نافذة تكبير الصورة عند الرغبة */
+    /* نافذة تكبير الصورة */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -627,7 +534,7 @@
       <div class="names">
         عبد الرحمن <span class="heart-sep">♥</span> هنا
       </div>
-      <p class="subtitle">مخبأ أسود بإضاءة برجاندي للذكريات، يضيء بلمسة على القصائد</p>
+      <p class="subtitle">ربنا يخليكي ليا يا أجمل بنوته في الدنيا</p>
     </header>
 
     <h2 class="section-title">✨ قصائد مخفية (اضغط لتضيء وتشتغل الأغنية)</h2>
@@ -637,18 +544,15 @@
     <div class="gallery-grid" id="galleryGrid"></div>
 
     <section class="sky-section">
-      <h2 class="section-title">🌌 سماء «هنا»</h2>
-      <div class="star-sky" id="starSky">
-        <div class="sky-stars-layer" id="skyStarsLayer"></div>
-        <p class="sky-hint">اضغط على النجوم بالترتيب لتنزل حروف اسمها في مكانها</p>
-        <div class="clickable-stars" id="clickableStars"></div>
-        <div class="name-slots" id="nameSlots" aria-label="تجميع اسم هنا">
-          <div class="letter-slot" data-index="0">✦</div>
-          <div class="letter-slot" data-index="1">✦</div>
-          <div class="letter-slot" data-index="2">✦</div>
+      <h2 class="section-title">🌌 سماء النجوم</h2>
+      <div class="star-sky">
+        <p class="sky-hint">اضغط على السماء أو النجوم الصفراء علشان تتجمع وتكوّن اسم «هنا» بالنجوم</p>
+        <canvas id="starSkyCanvas" class="sky-canvas" width="780" height="330"></canvas>
+        <div class="sky-controls">
+          <div class="sky-status" id="skyStatus">اضغط لتكوين الاسم بالنجوم...</div>
+          <button class="sky-btn" id="revealSkyBtn" type="button">تكوين الاسم الآن</button>
+          <button class="sky-btn" id="resetSkyBtn" type="button">تشتيت النجوم</button>
         </div>
-        <div class="sky-status" id="skyStatus">في انتظار أول نجمة...</div>
-        <button class="reset-sky-btn" id="resetSkyBtn" type="button">إعادة تجميع النجوم</button>
       </div>
     </section>
 
@@ -758,7 +662,7 @@
       poemsGrid.appendChild(card);
     });
 
-    // بناء معرض الصور الشاعري مع إضاءة بيضاء عند الضغط
+    // معرض الصور الشاعري
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightboxImg");
     const lightboxCaption = document.getElementById("lightboxCaption");
@@ -803,68 +707,166 @@
       if (e.target === lightbox) lightbox.classList.remove("open");
     });
 
-    // سماء النجوم لتجميع اسم "هنا"
-    const targetLetters = ["هـ", "ن", "ا"];
-    const clickableStarsEl = document.getElementById("clickableStars");
-    const slotEls = Array.from(document.querySelectorAll(".letter-slot"));
-    const skyStatusEl = document.getElementById("skyStatus");
+    // سماء سوداء مليانة نجوم صفراء فاتحة تشكل اسم "هنا" بالنجوم
+    const canvas = document.getElementById("starSkyCanvas");
+    const ctx = canvas.getContext("2d");
+    const skyStatus = document.getElementById("skyStatus");
+    const revealSkyBtn = document.getElementById("revealSkyBtn");
     const resetSkyBtn = document.getElementById("resetSkyBtn");
-    const skyStarsLayer = document.getElementById("skyStarsLayer");
 
-    let currentIndex = 0;
+    // نجوم خلفية كثيرة في السماء
+    const bgStars = Array.from({ length: 190 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: 0.7 + Math.random() * 1.9,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.015 + Math.random() * 0.03
+    }));
 
-    // نجوم خلفية صغيرة في السماء
-    for (let i = 0; i < 45; i++) {
-      const s = document.createElement("span");
-      s.className = "tiny-star";
-      const size = 1.5 + Math.random() * 2.5;
-      s.style.width = size + "px";
-      s.style.height = size + "px";
-      s.style.left = Math.random() * 100 + "%";
-      s.style.top = Math.random() * 100 + "%";
-      s.style.setProperty("--dur", (2.2 + Math.random() * 4) + "s");
-      s.style.animationDelay = (Math.random() * 4) + "s";
-      skyStarsLayer.appendChild(s);
-    }
+    // استخراج نقاط نجوم تشكل كلمة "هنا" باستخدام كانفاس مؤقت
+    function buildHanaStarTargets() {
+      const off = document.createElement("canvas");
+      off.width = canvas.width;
+      off.height = canvas.height;
+      const octx = off.getContext("2d");
+      octx.fillStyle = "#ffffff";
+      octx.textAlign = "center";
+      octx.textBaseline = "middle";
+      octx.font = "bold 175px 'Amiri', serif";
+      octx.fillText("هنا", off.width / 2, off.height / 2 + 12);
 
-    function buildClickableStars() {
-      clickableStarsEl.innerHTML = "";
-      currentIndex = 0;
-      slotEls.forEach((el) => {
-        el.textContent = "✦";
-        el.classList.remove("filled");
-      });
-      skyStatusEl.textContent = "في انتظار أول نجمة...";
+      const data = octx.getImageData(0, 0, off.width, off.height).data;
+      const candidates = [];
+      const step = 7;
 
-      const labels = ["نجمة ١", "نجمة ٢", "نجمة ٣"];
-      labels.forEach((label, i) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "star-btn";
-        btn.textContent = "✦";
-        btn.title = label;
-        btn.addEventListener("click", (e) => {
-          if (currentIndex >= targetLetters.length) return;
-          const letter = targetLetters[currentIndex];
-          const targetSlot = slotEls[currentIndex];
-          targetSlot.textContent = letter;
-          targetSlot.classList.add("filled");
-          btn.classList.add("collected");
-          spawnHeartBurst(e.clientX, e.clientY, ["✦", "✨", "🤍"]);
-          currentIndex++;
-
-          if (currentIndex < targetLetters.length) {
-            skyStatusEl.textContent = `أحسنتِ... باقي ${targetLetters.length - currentIndex} نجوم`;
-          } else {
-            skyStatusEl.textContent = "اكتمل اسم «هنا» في السماء ♥";
+      for (let y = 0; y < off.height; y += step) {
+        for (let x = 0; x < off.width; x += step) {
+          const alpha = data[(y * off.width + x) * 4 + 3];
+          if (alpha > 140) {
+            candidates.push({
+              x: x + (Math.random() - 0.5) * 3,
+              y: y + (Math.random() - 0.5) * 3
+            });
           }
-        });
-        clickableStarsEl.appendChild(btn);
-      });
+        }
+      }
+
+      // ترتيب عشوائي خفيف لتوزيع النجوم بشكل طبيعي
+      for (let i = candidates.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+      }
+
+      return candidates.slice(0, 220);
     }
 
-    resetSkyBtn.addEventListener("click", buildClickableStars);
-    buildClickableStars();
+    const targets = buildHanaStarTargets();
+    const formationStars = targets.map((t) => ({
+      tx: t.x,
+      ty: t.y,
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: 2.1 + Math.random() * 1.6,
+      assembled: false,
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    let assembledCount = 0;
+
+    function assembleBatch(count = 45) {
+      let added = 0;
+      for (const s of formationStars) {
+        if (!s.assembled) {
+          s.assembled = true;
+          assembledCount++;
+          added++;
+          if (added >= count) break;
+        }
+      }
+      updateSkyStatus();
+    }
+
+    function scatterStars() {
+      assembledCount = 0;
+      formationStars.forEach((s) => {
+        s.assembled = false;
+        s.tx = s.tx;
+        s.x = Math.random() * canvas.width;
+        s.y = Math.random() * canvas.height;
+      });
+      skyStatus.textContent = "اضغط لتكوين الاسم بالنجوم...";
+    }
+
+    function updateSkyStatus() {
+      const ratio = assembledCount / formationStars.length;
+      if (ratio === 0) {
+        skyStatus.textContent = "اضغط لتكوين الاسم بالنجوم...";
+      } else if (ratio < 1) {
+        skyStatus.textContent = `النجوم بتتجمع... ${Math.round(ratio * 100)}%`;
+      } else {
+        skyStatus.textContent = "هنا — مكتوبة بنجوم السماء ✨";
+      }
+    }
+
+    canvas.addEventListener("click", () => {
+      if (assembledCount >= formationStars.length) {
+        scatterStars();
+      } else {
+        assembleBatch(55);
+      }
+    });
+
+    revealSkyBtn.addEventListener("click", () => {
+      assembleBatch(formationStars.length);
+    });
+
+    resetSkyBtn.addEventListener("click", scatterStars);
+
+    function drawStar(x, y, r, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = "#fff6b3";
+      ctx.shadowColor = "rgba(255, 246, 179, 0.9)";
+      ctx.shadowBlur = r * 5;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animateSky() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // سماء سوداء صافية
+      ctx.fillStyle = "#020204";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // نجوم الخلفية الصفراء الفاتحة
+      for (const s of bgStars) {
+        s.phase += s.speed;
+        const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(s.phase));
+        drawStar(s.x, s.y, s.r, alpha);
+      }
+
+      // نجوم تكوين اسم "هنا"
+      for (const s of formationStars) {
+        s.phase += 0.04;
+        if (s.assembled) {
+          s.x += (s.tx - s.x) * 0.085;
+          s.y += (s.ty - s.y) * 0.085;
+          const alpha = 0.78 + 0.22 * Math.sin(s.phase);
+          drawStar(s.x, s.y, s.r + 0.4, alpha);
+        } else {
+          s.x += Math.sin(s.phase * 0.4) * 0.25;
+          s.y += Math.cos(s.phase * 0.35) * 0.25;
+          drawStar(s.x, s.y, s.r * 0.75, 0.42);
+        }
+      }
+
+      requestAnimationFrame(animateSky);
+    }
+
+    animateSky();
 
     function spawnHeartBurst(x, y, symbols = ["♥", "🍒", "✨", "🍰", "♥"]) {
       for (let i = 0; i < 16; i++) {
