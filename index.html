@@ -185,7 +185,6 @@
       transform: translateY(-3px);
     }
 
-    /* إضاءة أهدأ وأريح للعين عند فتح القصيدة */
     .poem-card.revealed {
       filter: brightness(0.96);
       border-color: rgba(248, 245, 240, 0.52);
@@ -389,7 +388,7 @@
       box-shadow: 0 0 14px var(--white-glow);
     }
 
-    /* سماء سوداء مليانة نجوم صفراء فاتحة تشكل اسم "هنا" بالنجوم */
+    /* سماء سوداء مليانة نجوم صفراء فاتحة — 30 نجمة مرقمة لتكوين "هنا" */
     .sky-section {
       margin-top: 64px;
     }
@@ -397,24 +396,84 @@
     .star-sky {
       position: relative;
       border-radius: 28px;
-      padding: 24px 18px 28px;
+      padding: 24px 16px 28px;
       overflow: hidden;
       background: #020204;
-      border: 1px solid rgba(255, 246, 179, 0.24);
-      box-shadow: 0 0 48px rgba(0, 0, 0, 0.95), 0 0 36px rgba(94, 13, 34, 0.25);
+      border: 1px solid rgba(255, 246, 179, 0.28);
+      box-shadow: 0 0 52px rgba(0, 0, 0, 0.95), 0 0 38px rgba(94, 13, 34, 0.28);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
     }
 
-    .sky-canvas {
+    .sky-stage {
+      position: relative;
       width: 100%;
-      max-width: 780px;
-      height: 330px;
+      max-width: 820px;
+      height: 450px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #020204;
+      border: 1px solid rgba(255, 246, 179, 0.14);
+    }
+
+    .sky-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       display: block;
+      z-index: 1;
+    }
+
+    .numbered-star {
+      position: absolute;
+      z-index: 3;
+      width: 38px;
+      height: 38px;
+      transform: translate(-50%, -50%);
+      border: none;
+      background: transparent;
       cursor: pointer;
-      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: #161104;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+      filter: drop-shadow(0 0 9px rgba(255, 246, 179, 0.85));
+      padding: 0;
+    }
+
+    .numbered-star::before {
+      content: "★";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.35rem;
+      line-height: 1;
+      color: var(--star-pale);
+      z-index: -1;
+      text-shadow: 0 0 12px rgba(255, 246, 179, 0.95);
+    }
+
+    .numbered-star:hover {
+      transform: translate(-50%, -50%) scale(1.18);
+      filter: drop-shadow(0 0 16px #fff6b3);
+    }
+
+    .numbered-star.placed {
+      cursor: default;
+      filter: drop-shadow(0 0 16px #fff6b3) drop-shadow(0 0 28px rgba(255, 246, 179, 0.75));
+    }
+
+    .numbered-star.placed::before {
+      color: #fffbe0;
     }
 
     .sky-hint {
@@ -433,7 +492,7 @@
 
     .sky-status {
       font-family: 'Amiri', serif;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       color: var(--star-pale);
       text-shadow: 0 0 14px rgba(255, 246, 179, 0.45);
     }
@@ -455,7 +514,6 @@
       box-shadow: 0 0 18px rgba(255, 246, 179, 0.35);
     }
 
-    /* نافذة تكبير الصورة */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -518,6 +576,20 @@
       color: var(--ivory-soft);
       font-size: 1rem;
     }
+
+    @media (max-width: 600px) {
+      .sky-stage {
+        height: 500px;
+      }
+      .numbered-star {
+        width: 34px;
+        height: 34px;
+        font-size: 0.72rem;
+      }
+      .numbered-star::before {
+        font-size: 2.05rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -544,13 +616,14 @@
     <div class="gallery-grid" id="galleryGrid"></div>
 
     <section class="sky-section">
-      <h2 class="section-title">🌌 سماء النجوم</h2>
+      <h2 class="section-title">🌌 سماء النجوم (1 ← 30)</h2>
       <div class="star-sky">
-        <p class="sky-hint">اضغط على السماء أو النجوم الصفراء علشان تتجمع وتكوّن اسم «هنا» بالنجوم</p>
-        <canvas id="starSkyCanvas" class="sky-canvas" width="780" height="330"></canvas>
+        <p class="sky-hint">اضغط على النجوم المرقمة من 1 إلى 30 نجمة بنجمة علشان تتجمع وتكوّن اسم «هنا»</p>
+        <div class="sky-stage" id="skyStage">
+          <canvas id="starSkyCanvas" class="sky-canvas" width="820" height="450"></canvas>
+        </div>
         <div class="sky-controls">
-          <div class="sky-status" id="skyStatus">اضغط لتكوين الاسم بالنجوم...</div>
-          <button class="sky-btn" id="revealSkyBtn" type="button">تكوين الاسم الآن</button>
+          <div class="sky-status" id="skyStatus">تم تجميع 0 / 30 نجمة</div>
           <button class="sky-btn" id="resetSkyBtn" type="button">تشتيت النجوم</button>
         </div>
       </div>
@@ -707,166 +780,125 @@
       if (e.target === lightbox) lightbox.classList.remove("open");
     });
 
-    // سماء سوداء مليانة نجوم صفراء فاتحة تشكل اسم "هنا" بالنجوم
+    // سماء سوداء + 30 نجمة مرقمة (1 إلى 30) تتجمع نجمة نجمة لتكوين "هنا"
+    const skyStage = document.getElementById("skyStage");
     const canvas = document.getElementById("starSkyCanvas");
     const ctx = canvas.getContext("2d");
     const skyStatus = document.getElementById("skyStatus");
-    const revealSkyBtn = document.getElementById("revealSkyBtn");
     const resetSkyBtn = document.getElementById("resetSkyBtn");
 
-    // نجوم خلفية كثيرة في السماء
-    const bgStars = Array.from({ length: 190 }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      r: 0.7 + Math.random() * 1.9,
+    const hana30Targets = [
+      // حرف هـ (1 إلى 12)
+      [78, 56], [75, 45], [71, 38], [67, 45], [66, 57], [70, 66],
+      [75, 65], [79, 59], [73, 55], [63, 61], [59, 61], [56, 61],
+      // حرف ن (13 إلى 23)
+      [51, 51], [51, 61], [51, 71], [47, 77], [41, 77], [36, 72],
+      [36, 61], [36, 52], [44, 34], [43, 39], [42, 44],
+      // حرف ا (24 إلى 30)
+      [25, 24], [25, 33], [25, 42], [25, 51], [25, 60], [25, 68], [25, 75]
+    ];
+
+    const bgStars = Array.from({ length: 140 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.7 + Math.random() * 1.7,
       phase: Math.random() * Math.PI * 2,
       speed: 0.015 + Math.random() * 0.03
     }));
 
-    // استخراج نقاط نجوم تشكل كلمة "هنا" باستخدام كانفاس مؤقت
-    function buildHanaStarTargets() {
-      const off = document.createElement("canvas");
-      off.width = canvas.width;
-      off.height = canvas.height;
-      const octx = off.getContext("2d");
-      octx.fillStyle = "#ffffff";
-      octx.textAlign = "center";
-      octx.textBaseline = "middle";
-      octx.font = "bold 175px 'Amiri', serif";
-      octx.fillText("هنا", off.width / 2, off.height / 2 + 12);
+    let starButtons = [];
+    let placedCount = 0;
 
-      const data = octx.getImageData(0, 0, off.width, off.height).data;
-      const candidates = [];
-      const step = 7;
-
-      for (let y = 0; y < off.height; y += step) {
-        for (let x = 0; x < off.width; x += step) {
-          const alpha = data[(y * off.width + x) * 4 + 3];
-          if (alpha > 140) {
-            candidates.push({
-              x: x + (Math.random() - 0.5) * 3,
-              y: y + (Math.random() - 0.5) * 3
-            });
-          }
-        }
-      }
-
-      // ترتيب عشوائي خفيف لتوزيع النجوم بشكل طبيعي
-      for (let i = candidates.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
-      }
-
-      return candidates.slice(0, 220);
-    }
-
-    const targets = buildHanaStarTargets();
-    const formationStars = targets.map((t) => ({
-      tx: t.x,
-      ty: t.y,
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      r: 2.1 + Math.random() * 1.6,
-      assembled: false,
-      phase: Math.random() * Math.PI * 2
-    }));
-
-    let assembledCount = 0;
-
-    function assembleBatch(count = 45) {
-      let added = 0;
-      for (const s of formationStars) {
-        if (!s.assembled) {
-          s.assembled = true;
-          assembledCount++;
-          added++;
-          if (added >= count) break;
-        }
-      }
-      updateSkyStatus();
-    }
-
-    function scatterStars() {
-      assembledCount = 0;
-      formationStars.forEach((s) => {
-        s.assembled = false;
-        s.tx = s.tx;
-        s.x = Math.random() * canvas.width;
-        s.y = Math.random() * canvas.height;
-      });
-      skyStatus.textContent = "اضغط لتكوين الاسم بالنجوم...";
+    function randomScatterPos() {
+      const zones = [
+        [8 + Math.random() * 84, 7 + Math.random() * 13],
+        [8 + Math.random() * 84, 83 + Math.random() * 11],
+        [5 + Math.random() * 12, 20 + Math.random() * 62],
+        [84 + Math.random() * 11, 20 + Math.random() * 62]
+      ];
+      return zones[Math.floor(Math.random() * zones.length)];
     }
 
     function updateSkyStatus() {
-      const ratio = assembledCount / formationStars.length;
-      if (ratio === 0) {
-        skyStatus.textContent = "اضغط لتكوين الاسم بالنجوم...";
-      } else if (ratio < 1) {
-        skyStatus.textContent = `النجوم بتتجمع... ${Math.round(ratio * 100)}%`;
+      if (placedCount >= 30) {
+        skyStatus.textContent = "اكتملت الـ 30 نجمة — هنا ✨";
       } else {
-        skyStatus.textContent = "هنا — مكتوبة بنجوم السماء ✨";
+        skyStatus.textContent = `تم تجميع ${placedCount} / 30 نجمة`;
       }
     }
 
-    canvas.addEventListener("click", () => {
-      if (assembledCount >= formationStars.length) {
-        scatterStars();
-      } else {
-        assembleBatch(55);
-      }
-    });
-
-    revealSkyBtn.addEventListener("click", () => {
-      assembleBatch(formationStars.length);
-    });
-
-    resetSkyBtn.addEventListener("click", scatterStars);
-
-    function drawStar(x, y, r, alpha) {
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = "#fff6b3";
-      ctx.shadowColor = "rgba(255, 246, 179, 0.9)";
-      ctx.shadowBlur = r * 5;
-      ctx.beginPath();
-      ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
+    function placeStar(item) {
+      if (item.placed) return;
+      item.placed = true;
+      placedCount++;
+      const [tx, ty] = hana30Targets[item.num - 1];
+      item.btn.style.left = tx + "%";
+      item.btn.style.top = ty + "%";
+      item.btn.classList.add("placed");
+      updateSkyStatus();
     }
 
-    function animateSky() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    function buildNumberedStars() {
+      placedCount = 0;
+      starButtons.forEach((s) => s.btn.remove());
+      starButtons = [];
 
-      // سماء سوداء صافية
+      for (let i = 1; i <= 30; i++) {
+        const [sx, sy] = randomScatterPos();
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "numbered-star";
+        btn.textContent = String(i);
+        btn.style.left = sx + "%";
+        btn.style.top = sy + "%";
+        btn.setAttribute("aria-label", `نجمة رقم ${i}`);
+
+        const item = { num: i, btn, placed: false };
+        btn.addEventListener("click", (e) => {
+          if (item.placed) return;
+          placeStar(item);
+          spawnHeartBurst(e.clientX, e.clientY, ["✦", "✨"]);
+        });
+
+        skyStage.appendChild(btn);
+        starButtons.push(item);
+      }
+
+      updateSkyStatus();
+    }
+
+    resetSkyBtn.addEventListener("click", buildNumberedStars);
+    buildNumberedStars();
+
+    function resizeCanvas() {
+      const rect = skyStage.getBoundingClientRect();
+      canvas.width = Math.max(300, Math.floor(rect.width));
+      canvas.height = Math.max(260, Math.floor(rect.height));
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    function animateBgSky() {
       ctx.fillStyle = "#020204";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // نجوم الخلفية الصفراء الفاتحة
       for (const s of bgStars) {
         s.phase += s.speed;
-        const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(s.phase));
-        drawStar(s.x, s.y, s.r, alpha);
+        const alpha = 0.22 + 0.52 * (0.5 + 0.5 * Math.sin(s.phase));
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = "#fff6b3";
+        ctx.shadowColor = "rgba(255, 246, 179, 0.8)";
+        ctx.shadowBlur = s.r * 4;
+        ctx.beginPath();
+        ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
       }
 
-      // نجوم تكوين اسم "هنا"
-      for (const s of formationStars) {
-        s.phase += 0.04;
-        if (s.assembled) {
-          s.x += (s.tx - s.x) * 0.085;
-          s.y += (s.ty - s.y) * 0.085;
-          const alpha = 0.78 + 0.22 * Math.sin(s.phase);
-          drawStar(s.x, s.y, s.r + 0.4, alpha);
-        } else {
-          s.x += Math.sin(s.phase * 0.4) * 0.25;
-          s.y += Math.cos(s.phase * 0.35) * 0.25;
-          drawStar(s.x, s.y, s.r * 0.75, 0.42);
-        }
-      }
-
-      requestAnimationFrame(animateSky);
+      requestAnimationFrame(animateBgSky);
     }
-
-    animateSky();
+    animateBgSky();
 
     function spawnHeartBurst(x, y, symbols = ["♥", "🍒", "✨", "🍰", "♥"]) {
       for (let i = 0; i < 16; i++) {
