@@ -9,13 +9,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --cherry: #7c1428;
-      --cherry-bright: #a61c37;
-      --cherry-glow: rgba(166, 28, 55, 0.55);
-      --ivory: #f6efe4;
-      --ivory-soft: rgba(246, 239, 228, 0.72);
-      --ivory-border: rgba(246, 239, 228, 0.24);
-      --bg-card: rgba(34, 7, 13, 0.86);
+      --void: #050406;
+      --burgundy: #5e0d22;
+      --burgundy-bright: #8d1534;
+      --burgundy-glow: rgba(141, 21, 52, 0.52);
+      --ivory: #f8f5f0;
+      --ivory-soft: rgba(248, 245, 240, 0.72);
+      --ivory-border: rgba(248, 245, 240, 0.2);
+      --white-glow: rgba(255, 255, 255, 0.85);
+      --bg-card: rgba(14, 7, 10, 0.92);
     }
 
     * {
@@ -27,13 +29,13 @@
     body {
       font-family: 'Cairo', sans-serif;
       background:
-        radial-gradient(circle at 20% 15%, rgba(124, 20, 40, 0.26), transparent 48%),
-        radial-gradient(circle at 80% 25%, rgba(246, 239, 228, 0.08), transparent 52%),
-        linear-gradient(160deg, #160408 0%, #2a0810 55%, #140307 100%);
+        radial-gradient(circle at 50% 10%, rgba(94, 13, 34, 0.34), transparent 52%),
+        radial-gradient(circle at 18% 65%, rgba(141, 21, 52, 0.16), transparent 48%),
+        var(--void);
       color: var(--ivory);
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 90px;
+      padding-bottom: 100px;
       transition: background 0.9s ease;
     }
 
@@ -46,15 +48,15 @@
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.16;
+      opacity: 0.38;
       background:
-        radial-gradient(circle at 50% 35%, rgba(166, 28, 55, 0.45), transparent 56%),
-        radial-gradient(circle at 50% 70%, rgba(246, 239, 228, 0.22), transparent 62%);
+        radial-gradient(circle at 50% 22%, var(--burgundy-glow), transparent 55%),
+        radial-gradient(circle at 80% 78%, rgba(94, 13, 34, 0.34), transparent 60%);
       transition: opacity 0.9s ease;
     }
 
     body.lit .light-overlay {
-      opacity: 1;
+      opacity: 0.95;
     }
 
     .hearts-bg {
@@ -68,15 +70,15 @@
     .bg-heart {
       position: absolute;
       bottom: -40px;
-      color: rgba(246, 239, 228, 0.18);
+      color: rgba(141, 21, 52, 0.34);
       animation: floatUp linear infinite;
-      filter: drop-shadow(0 0 6px rgba(166, 28, 55, 0.35));
+      filter: drop-shadow(0 0 8px rgba(141, 21, 52, 0.45));
       transition: color 0.8s ease, filter 0.8s ease;
     }
 
     body.lit .bg-heart {
-      color: rgba(246, 239, 228, 0.62);
-      filter: drop-shadow(0 0 14px rgba(166, 28, 55, 0.9));
+      color: rgba(255, 255, 255, 0.45);
+      filter: drop-shadow(0 0 14px var(--burgundy-glow));
     }
 
     @keyframes floatUp {
@@ -84,8 +86,8 @@
         transform: translateY(0) scale(0.7) rotate(0deg);
         opacity: 0;
       }
-      15% { opacity: 0.85; }
-      85% { opacity: 0.65; }
+      15% { opacity: 0.8; }
+      85% { opacity: 0.6; }
       100% {
         transform: translateY(-110vh) scale(1.25) rotate(25deg);
         opacity: 0;
@@ -95,49 +97,43 @@
     .container {
       position: relative;
       z-index: 1;
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 36px 20px;
     }
 
     header {
       text-align: center;
-      padding: 40px 24px;
+      padding: 42px 24px;
       border-radius: 28px;
-      background: linear-gradient(145deg, rgba(124, 20, 40, 0.24), rgba(246, 239, 228, 0.04));
-      border: 1px solid var(--ivory-border);
-      box-shadow: 0 0 22px rgba(0, 0, 0, 0.55);
-      margin-bottom: 42px;
+      background: linear-gradient(155deg, rgba(94, 13, 34, 0.34), rgba(5, 4, 6, 0.9));
+      border: 1px solid rgba(141, 21, 52, 0.48);
+      box-shadow: 0 0 42px rgba(94, 13, 34, 0.38);
+      margin-bottom: 44px;
       backdrop-filter: blur(8px);
       transition: box-shadow 0.8s ease, border-color 0.8s ease, background 0.8s ease;
     }
 
     body.lit header {
-      background: linear-gradient(145deg, rgba(166, 28, 55, 0.36), rgba(246, 239, 228, 0.11));
-      border-color: rgba(246, 239, 228, 0.65);
-      box-shadow: 0 0 65px var(--cherry-glow), inset 0 0 42px rgba(246, 239, 228, 0.14);
+      background: linear-gradient(155deg, rgba(141, 21, 52, 0.42), rgba(255, 255, 255, 0.06));
+      border-color: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 0 65px var(--burgundy-glow), 0 0 32px rgba(255, 255, 255, 0.16);
     }
 
     .names {
       font-family: 'Amiri', serif;
       font-size: clamp(2.2rem, 6vw, 4rem);
-      color: var(--ivory-soft);
-      text-shadow: 0 0 8px rgba(246, 239, 228, 0.16);
-      line-height: 1.3;
-      transition: color 0.8s ease, text-shadow 0.8s ease;
-    }
-
-    body.lit .names {
       color: var(--ivory);
-      text-shadow: 0 0 24px rgba(246, 239, 228, 0.72), 0 0 52px var(--cherry-glow);
+      text-shadow: 0 0 22px var(--burgundy-glow);
+      line-height: 1.3;
     }
 
     .names span.heart-sep {
-      color: var(--cherry-bright);
+      color: #c81e4a;
       display: inline-block;
       margin: 0 10px;
       animation: pulse 1.6s ease-in-out infinite;
-      text-shadow: 0 0 14px rgba(246, 239, 228, 0.35);
+      text-shadow: 0 0 18px rgba(255, 255, 255, 0.45);
     }
 
     @keyframes pulse {
@@ -153,17 +149,11 @@
 
     .section-title {
       font-family: 'Amiri', serif;
-      font-size: 2.1rem;
-      color: var(--ivory-soft);
-      text-align: center;
-      margin: 46px 0 24px;
-      text-shadow: 0 0 6px rgba(124, 20, 40, 0.3);
-      transition: color 0.8s ease, text-shadow 0.8s ease;
-    }
-
-    body.lit .section-title {
+      font-size: 2.15rem;
       color: var(--ivory);
-      text-shadow: 0 0 22px rgba(246, 239, 228, 0.65), 0 0 42px var(--cherry-glow);
+      text-align: center;
+      margin: 52px 0 26px;
+      text-shadow: 0 0 18px var(--burgundy-glow);
     }
 
     .poems-grid {
@@ -177,26 +167,26 @@
       border-radius: 22px;
       padding: 24px;
       background: var(--bg-card);
-      border: 1px solid var(--ivory-border);
+      border: 1px solid rgba(141, 21, 52, 0.36);
       cursor: pointer;
       overflow: hidden;
       transition: all 0.45s ease;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
-      filter: brightness(0.74);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72), 0 0 22px rgba(94, 13, 34, 0.22);
+      filter: brightness(0.78);
     }
 
     .poem-card:hover {
-      filter: brightness(0.96);
-      border-color: rgba(246, 239, 228, 0.55);
-      box-shadow: 0 0 26px rgba(166, 28, 55, 0.35);
+      filter: brightness(1);
+      border-color: rgba(255, 255, 255, 0.48);
+      box-shadow: 0 0 32px var(--burgundy-glow);
       transform: translateY(-3px);
     }
 
     .poem-card.revealed {
-      filter: brightness(1.08);
-      border-color: var(--ivory);
-      background: linear-gradient(160deg, var(--cherry-bright), var(--cherry) 58%, #26060d 100%);
-      box-shadow: 0 0 45px var(--cherry-glow), 0 0 80px rgba(246, 239, 228, 0.24);
+      filter: brightness(1.06);
+      border-color: rgba(255, 255, 255, 0.85);
+      background: linear-gradient(160deg, var(--burgundy-bright), var(--burgundy) 60%, #130408 100%);
+      box-shadow: 0 0 38px var(--burgundy-glow), 0 0 24px rgba(255, 255, 255, 0.28);
     }
 
     .poem-meta {
@@ -211,8 +201,8 @@
     .badge {
       padding: 3px 10px;
       border-radius: 999px;
-      background: rgba(246, 239, 228, 0.14);
-      border: 1px solid rgba(246, 239, 228, 0.42);
+      background: rgba(141, 21, 52, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.35);
       color: var(--ivory);
       font-size: 0.8rem;
     }
@@ -221,14 +211,13 @@
       text-align: center;
       padding: 26px 10px;
       color: var(--ivory-soft);
-      transition: opacity 0.3s ease;
     }
 
     .poem-cover .lock-icon {
       font-size: 2rem;
       display: block;
       margin-bottom: 8px;
-      filter: drop-shadow(0 0 8px rgba(246, 239, 228, 0.45));
+      filter: drop-shadow(0 0 10px var(--burgundy-glow));
     }
 
     .poem-body {
@@ -238,7 +227,7 @@
       line-height: 2;
       color: var(--ivory);
       text-align: center;
-      text-shadow: 0 0 18px rgba(246, 239, 228, 0.55);
+      text-shadow: 0 0 16px rgba(255, 255, 255, 0.45);
       animation: glowReveal 0.7s ease forwards;
     }
 
@@ -264,7 +253,7 @@
       z-index: 9999;
       font-size: 1.6rem;
       animation: burst 1.25s ease-out forwards;
-      filter: drop-shadow(0 0 14px rgba(246, 239, 228, 0.85));
+      filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.85));
     }
 
     @keyframes burst {
@@ -278,37 +267,66 @@
       }
     }
 
+    /* معرض الصور الشاعري: مطفي افتراضيًا، وإضاءة بيضاء عند الضغط */
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 24px;
     }
 
     .photo-slot {
       position: relative;
       aspect-ratio: 4 / 5;
-      border-radius: 18px;
+      border-radius: 22px;
       overflow: hidden;
-      border: 1.5px dashed rgba(246, 239, 228, 0.36);
-      background: linear-gradient(160deg, rgba(124, 20, 40, 0.24), rgba(246, 239, 228, 0.04));
+      cursor: pointer;
+      border: 1px solid rgba(141, 21, 52, 0.35);
+      background: linear-gradient(165deg, rgba(94, 13, 34, 0.22), rgba(5, 4, 6, 0.96));
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-end;
       text-align: center;
-      padding: 12px;
-      box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.45);
-      transition: 0.4s ease;
+      padding: 16px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.82), 0 0 18px rgba(94, 13, 34, 0.24);
+      filter: brightness(0.36) saturate(0.45) contrast(0.95);
+      transform: rotate(var(--tilt, 0deg));
+      transition:
+        filter 0.55s ease,
+        box-shadow 0.55s ease,
+        border-color 0.55s ease,
+        transform 0.5s ease;
     }
 
     .photo-slot:hover {
-      border-color: var(--ivory);
-      box-shadow: 0 0 26px var(--cherry-glow);
+      filter: brightness(0.58) saturate(0.75);
+      transform: rotate(0deg) translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.45);
     }
 
-    body.lit .photo-slot {
-      border-color: rgba(246, 239, 228, 0.72);
-      box-shadow: 0 0 24px rgba(166, 28, 55, 0.32);
+    .photo-slot.lit-photo {
+      filter: brightness(1.04) saturate(1.12) contrast(1.03);
+      border-color: rgba(255, 255, 255, 0.95);
+      transform: rotate(0deg) translateY(-6px);
+      box-shadow:
+        0 0 0 2px rgba(255, 255, 255, 0.85),
+        0 0 28px var(--white-glow),
+        0 0 65px rgba(255, 255, 255, 0.52),
+        0 0 95px var(--burgundy-glow);
+    }
+
+    .photo-slot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(
+        to top,
+        rgba(5, 4, 6, 0.92) 0%,
+        rgba(94, 13, 34, 0.26) 45%,
+        transparent 78%
+      );
     }
 
     .photo-slot img {
@@ -317,7 +335,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      z-index: 2;
+      z-index: 1;
       display: none;
     }
 
@@ -331,24 +349,260 @@
 
     .photo-placeholder {
       position: relative;
-      z-index: 1;
-      color: var(--ivory);
+      z-index: 3;
+      margin: auto;
+      color: var(--ivory-soft);
       font-weight: 700;
-      font-size: 0.98rem;
-      text-shadow: 0 0 12px rgba(22, 4, 8, 0.95);
+      font-size: 0.95rem;
+    }
+
+    .love-caption {
+      position: relative;
+      z-index: 3;
+      font-family: 'Amiri', serif;
+      font-size: 1.08rem;
+      color: var(--ivory);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+      line-height: 1.45;
     }
 
     .photo-num {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      z-index: 3;
-      background: var(--cherry);
+      top: 12px;
+      right: 12px;
+      z-index: 4;
+      background: rgba(5, 4, 6, 0.78);
       color: var(--ivory);
-      border: 1px solid var(--ivory-border);
+      border: 1px solid rgba(255, 255, 255, 0.35);
       border-radius: 999px;
-      padding: 2px 9px;
-      font-size: 0.78rem;
+      padding: 2px 10px;
+      font-size: 0.76rem;
+    }
+
+    .photo-slot.lit-photo .photo-num {
+      background: #ffffff;
+      color: #160409;
+      box-shadow: 0 0 14px var(--white-glow);
+    }
+
+    /* سماء النجوم التفاعلية لتجميع اسم "هنا" */
+    .sky-section {
+      margin-top: 64px;
+    }
+
+    .star-sky {
+      position: relative;
+      min-height: 410px;
+      border-radius: 28px;
+      padding: 28px 20px 34px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(141, 21, 52, 0.28), transparent 58%),
+        radial-gradient(circle at 18% 80%, rgba(94, 13, 34, 0.22), transparent 55%),
+        linear-gradient(180deg, #030205 0%, #090408 60%, #14050b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 0 50px rgba(94, 13, 34, 0.38), inset 0 0 50px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .sky-stars-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .tiny-star {
+      position: absolute;
+      border-radius: 50%;
+      background: #ffffff;
+      animation: twinkle var(--dur, 3.5s) ease-in-out infinite;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.22; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    .sky-hint {
+      position: relative;
+      z-index: 2;
+      color: var(--ivory-soft);
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    .clickable-stars {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      padding: 8px 0;
+    }
+
+    .star-btn {
+      position: relative;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.22), rgba(94, 13, 34, 0.45));
+      color: #ffffff;
+      font-size: 1.85rem;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(255, 255, 255, 0.35), 0 0 38px var(--burgundy-glow);
+      animation: floatStar 3.8s ease-in-out infinite;
+      transition: transform 0.35s ease, opacity 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .star-btn:nth-child(2n) { animation-delay: -1.3s; }
+    .star-btn:nth-child(3n) { animation-delay: -2.4s; }
+
+    .star-btn:hover {
+      transform: scale(1.14);
+      box-shadow: 0 0 34px #ffffff, 0 0 55px var(--burgundy-glow);
+    }
+
+    .star-btn.collected {
+      opacity: 0.28;
+      transform: scale(0.86);
+      pointer-events: none;
+      box-shadow: none;
+    }
+
+    @keyframes floatStar {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    .name-slots {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      direction: rtl;
+    }
+
+    .letter-slot {
+      width: 92px;
+      height: 102px;
+      border-radius: 22px;
+      border: 1.5px dashed rgba(255, 255, 255, 0.42);
+      background: rgba(5, 4, 6, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Amiri', serif;
+      font-size: 3.4rem;
+      color: var(--ivory-soft);
+      box-shadow: inset 0 0 22px rgba(94, 13, 34, 0.35);
+      transition: all 0.55s ease;
+    }
+
+    .letter-slot.filled {
+      border-style: solid;
+      border-color: #ffffff;
+      color: #ffffff;
+      background: radial-gradient(circle, rgba(141, 21, 52, 0.55), rgba(5, 4, 6, 0.92));
+      text-shadow: 0 0 22px #ffffff, 0 0 42px var(--burgundy-glow);
+      box-shadow: 0 0 32px rgba(255, 255, 255, 0.65), 0 0 60px var(--burgundy-glow);
+      transform: scale(1.06);
+    }
+
+    .sky-status {
+      position: relative;
+      z-index: 2;
+      font-family: 'Amiri', serif;
+      font-size: 1.45rem;
+      color: var(--ivory);
+      text-align: center;
+      min-height: 2.2rem;
+      text-shadow: 0 0 18px var(--burgundy-glow);
+    }
+
+    .reset-sky-btn {
+      position: relative;
+      z-index: 2;
+      padding: 8px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(94, 13, 34, 0.45);
+      color: var(--ivory);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .reset-sky-btn:hover {
+      background: rgba(141, 21, 52, 0.85);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.35);
+    }
+
+    /* نافذة تكبير الصورة عند الرغبة */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(3, 2, 4, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-card {
+      position: relative;
+      max-width: 520px;
+      width: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #0d0609;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 0 55px rgba(255, 255, 255, 0.45), 0 0 95px var(--burgundy-glow);
+      text-align: center;
+    }
+
+    .lightbox-card img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lightbox-caption {
+      padding: 18px;
+      font-family: 'Amiri', serif;
+      font-size: 1.4rem;
+      color: var(--ivory);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      background: rgba(5, 4, 6, 0.8);
+      color: #ffffff;
+      font-size: 1.2rem;
+      cursor: pointer;
     }
 
     footer {
@@ -373,38 +627,40 @@
       <div class="names">
         عبد الرحمن <span class="heart-sep">♥</span> هنا
       </div>
-      <p class="subtitle">مخبأ خافت للذكريات، يضيء بلمسة على القصائد</p>
+      <p class="subtitle">مخبأ أسود بإضاءة برجاندي للذكريات، يضيء بلمسة على القصائد</p>
     </header>
 
     <h2 class="section-title">✨ قصائد مخفية (اضغط لتضيء وتشتغل الأغنية)</h2>
     <div class="poems-grid" id="poemsGrid"></div>
 
     <h2 class="section-title">📸 ذكرياتنا الجميلة</h2>
+    <div class="gallery-grid" id="galleryGrid"></div>
 
-    <div class="gallery-grid" id="galleryGrid">
-      <div class="photo-slot"><span class="photo-num">1 / 20</span><img src="s1.jpg" alt="صورة 1" /><div class="photo-placeholder">s1.jpg</div></div>
-      <div class="photo-slot"><span class="photo-num">2 / 20</span><img src="s2.jpg" alt="صورة 2" /><div class="photo-placeholder">s2.jpg</div></div>
-      <div class="photo-slot"><span class="photo-num">3 / 20</span><img src="s3.jpg" alt="صورة 3" /><div class="photo-placeholder">s3.jpg</div></div>
-      <div class="photo-slot"><span class="photo-num">4 / 20</span><img src="s4.jpg" alt="صورة 4" /><div class="photo-placeholder">s4.jpg</div></div>
-      <div class="photo-slot"><span class="photo-num">5 / 20</span><img src="s5.jpg" alt="صورة 5" /><div class="photo-placeholder">s5.jpg</div></div>
-      <div class="photo-slot"><span class="photo-num">6 / 20</span><img src="s6.jpg" alt="صورة 6" /><div class="photo-placeholder">s6.jpg</div></div>
-      <div class="photo-slot"><span class="photo-num">7 / 20</span><img src="s7.jpg" alt="صورة 7" /><div class="photo-placeholder">s7.jpg</div></div>
-      <div class="photo-slot"><span class="photo-num">8 / 20</span><img src="s8.jpg" alt="صورة 8" /><div class="photo-placeholder">s8.jpg</div></div>
-      <div class="photo-slot"><span class="photo-num">9 / 20</span><img src="s9.jpg" alt="صورة 9" /><div class="photo-placeholder">s9.jpg</div></div>
-      <div class="photo-slot"><span class="photo-num">10 / 20</span><img src="s10.jpg" alt="صورة 10" /><div class="photo-placeholder">s10.jpg</div></div>
-      <div class="photo-slot"><span class="photo-num">11 / 20</span><img src="s11.jpg" alt="صورة 11" /><div class="photo-placeholder">s11.jpg</div></div>
-      <div class="photo-slot"><span class="photo-num">12 / 20</span><img src="s12.jpg" alt="صورة 12" /><div class="photo-placeholder">s12.jpg</div></div>
-      <div class="photo-slot"><span class="photo-num">13 / 20</span><img src="s13.jpg" alt="صورة 13" /><div class="photo-placeholder">s13.jpg</div></div>
-      <div class="photo-slot"><span class="photo-num">14 / 20</span><img src="s14.jpg" alt="صورة 14" /><div class="photo-placeholder">s14.jpg</div></div>
-      <div class="photo-slot"><span class="photo-num">15 / 20</span><img src="s15.png" alt="صورة 15" /><div class="photo-placeholder">s15.png</div></div>
-      <div class="photo-slot"><span class="photo-num">16 / 20</span><img src="s16.png" alt="صورة 16" /><div class="photo-placeholder">s16.png</div></div>
-      <div class="photo-slot"><span class="photo-num">17 / 20</span><img src="s17.png" alt="صورة 17" /><div class="photo-placeholder">s17.png</div></div>
-      <div class="photo-slot"><span class="photo-num">18 / 20</span><img src="s18.png" alt="صورة 18" /><div class="photo-placeholder">s18.png</div></div>
-      <div class="photo-slot"><span class="photo-num">19 / 20</span><img src="s19.png" alt="صورة 19" /><div class="photo-placeholder">s19.png</div></div>
-      <div class="photo-slot"><span class="photo-num">20 / 20</span><img src="s20.png" alt="صورة 20" /><div class="photo-placeholder">s20.png</div></div>
-    </div>
+    <section class="sky-section">
+      <h2 class="section-title">🌌 سماء «هنا»</h2>
+      <div class="star-sky" id="starSky">
+        <div class="sky-stars-layer" id="skyStarsLayer"></div>
+        <p class="sky-hint">اضغط على النجوم بالترتيب لتنزل حروف اسمها في مكانها</p>
+        <div class="clickable-stars" id="clickableStars"></div>
+        <div class="name-slots" id="nameSlots" aria-label="تجميع اسم هنا">
+          <div class="letter-slot" data-index="0">✦</div>
+          <div class="letter-slot" data-index="1">✦</div>
+          <div class="letter-slot" data-index="2">✦</div>
+        </div>
+        <div class="sky-status" id="skyStatus">في انتظار أول نجمة...</div>
+        <button class="reset-sky-btn" id="resetSkyBtn" type="button">إعادة تجميع النجوم</button>
+      </div>
+    </section>
 
     <footer>صُمم بحب من عبد الرحمن لـ هنا</footer>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-card">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="إغلاق">✕</button>
+      <img id="lightboxImg" src="" alt="ذكرى" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
   </div>
 
   <script>
@@ -435,7 +691,38 @@
       }
     ];
 
+    const loveNotes = [
+      "أول نظرة غيّرت كل شيء",
+      "ضحكتك تنوّر عتمة أيامي",
+      "في عينيكِ سكن قلبي",
+      "أجمل صدفة في عمري",
+      "معكِ الوقت يمشي بخفّة",
+      "أنتِ الطمأنينة التي لا تزول",
+      "كل تفصيلة معكِ قصيدة",
+      "نجمة أيامي التي لا تنطفئ",
+      "أحبكِ في كل الفصول",
+      "حضوركِ عيد لا ينتهي",
+      "أقرب الناس إلى روحي",
+      "ملاذي الدافئ دائمًا",
+      "أغنية تتكرر في قلبي",
+      "نصف عمري الأجمل",
+      "وفاؤكِ زينة أيامي",
+      "حكاية أكتبها بحب أبدي",
+      "أجمل ما في الدنيا هنا",
+      "نور يمشي على الأرض",
+      "دعوتي المستجابة",
+      "إلى الأبد... عبد الرحمن لـ هنا"
+    ];
+
+    const photoFiles = [
+      "s1.jpg", "s2.jpg", "s3.jpg", "s4.jpg", "s5.jpg",
+      "s6.jpg", "s7.jpg", "s8.jpg", "s9.jpg", "s10.jpg",
+      "s11.jpg", "s12.jpg", "s13.jpg", "s14.jpg", "s15.png",
+      "s16.png", "s17.png", "s18.png", "s19.png", "s20.png"
+    ];
+
     const poemsGrid = document.getElementById("poemsGrid");
+    const galleryGrid = document.getElementById("galleryGrid");
     const audio = document.getElementById("bgAudio");
 
     function updateAmbientLighting() {
@@ -471,24 +758,121 @@
       poemsGrid.appendChild(card);
     });
 
-    // تفعيل الصور تلقائيًا عند تحميلها بنجاح
-    document.querySelectorAll(".photo-slot").forEach((slot) => {
+    // بناء معرض الصور الشاعري مع إضاءة بيضاء عند الضغط
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    photoFiles.forEach((file, idx) => {
+      const slot = document.createElement("div");
+      const tilt = ((idx % 2 === 0 ? 1 : -1) * (1.2 + (idx % 3) * 0.6)).toFixed(1);
+      slot.className = "photo-slot";
+      slot.style.setProperty("--tilt", `${tilt}deg`);
+      slot.innerHTML = `
+        <span class="photo-num">${idx + 1} / 20</span>
+        <img src="${file}" alt="صورة ${idx + 1}" />
+        <div class="photo-placeholder">${file}</div>
+        <div class="love-caption">♥ ${loveNotes[idx]}</div>
+      `;
+
       const img = slot.querySelector("img");
       img.addEventListener("load", () => slot.classList.add("has-photo"));
       img.addEventListener("error", () => slot.classList.remove("has-photo"));
       if (img.complete && img.naturalWidth > 0) {
         slot.classList.add("has-photo");
       }
+
+      slot.addEventListener("click", (e) => {
+        const wasLit = slot.classList.contains("lit-photo");
+        slot.classList.toggle("lit-photo");
+        spawnHeartBurst(e.clientX, e.clientY, ["✦", "🤍", "♥"]);
+
+        if (wasLit && slot.classList.contains("has-photo")) {
+          lightboxImg.src = file;
+          lightboxCaption.textContent = loveNotes[idx];
+          lightbox.classList.add("open");
+        }
+      });
+
+      galleryGrid.appendChild(slot);
     });
 
-    function spawnHeartBurst(x, y) {
-      const symbols = ["♥", "🍒", "✨", "🍰", "♥"];
-      for (let i = 0; i < 18; i++) {
+    lightboxClose.addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
+    });
+
+    // سماء النجوم لتجميع اسم "هنا"
+    const targetLetters = ["هـ", "ن", "ا"];
+    const clickableStarsEl = document.getElementById("clickableStars");
+    const slotEls = Array.from(document.querySelectorAll(".letter-slot"));
+    const skyStatusEl = document.getElementById("skyStatus");
+    const resetSkyBtn = document.getElementById("resetSkyBtn");
+    const skyStarsLayer = document.getElementById("skyStarsLayer");
+
+    let currentIndex = 0;
+
+    // نجوم خلفية صغيرة في السماء
+    for (let i = 0; i < 45; i++) {
+      const s = document.createElement("span");
+      s.className = "tiny-star";
+      const size = 1.5 + Math.random() * 2.5;
+      s.style.width = size + "px";
+      s.style.height = size + "px";
+      s.style.left = Math.random() * 100 + "%";
+      s.style.top = Math.random() * 100 + "%";
+      s.style.setProperty("--dur", (2.2 + Math.random() * 4) + "s");
+      s.style.animationDelay = (Math.random() * 4) + "s";
+      skyStarsLayer.appendChild(s);
+    }
+
+    function buildClickableStars() {
+      clickableStarsEl.innerHTML = "";
+      currentIndex = 0;
+      slotEls.forEach((el) => {
+        el.textContent = "✦";
+        el.classList.remove("filled");
+      });
+      skyStatusEl.textContent = "في انتظار أول نجمة...";
+
+      const labels = ["نجمة ١", "نجمة ٢", "نجمة ٣"];
+      labels.forEach((label, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "star-btn";
+        btn.textContent = "✦";
+        btn.title = label;
+        btn.addEventListener("click", (e) => {
+          if (currentIndex >= targetLetters.length) return;
+          const letter = targetLetters[currentIndex];
+          const targetSlot = slotEls[currentIndex];
+          targetSlot.textContent = letter;
+          targetSlot.classList.add("filled");
+          btn.classList.add("collected");
+          spawnHeartBurst(e.clientX, e.clientY, ["✦", "✨", "🤍"]);
+          currentIndex++;
+
+          if (currentIndex < targetLetters.length) {
+            skyStatusEl.textContent = `أحسنتِ... باقي ${targetLetters.length - currentIndex} نجوم`;
+          } else {
+            skyStatusEl.textContent = "اكتمل اسم «هنا» في السماء ♥";
+          }
+        });
+        clickableStarsEl.appendChild(btn);
+      });
+    }
+
+    resetSkyBtn.addEventListener("click", buildClickableStars);
+    buildClickableStars();
+
+    function spawnHeartBurst(x, y, symbols = ["♥", "🍒", "✨", "🍰", "♥"]) {
+      for (let i = 0; i < 16; i++) {
         const h = document.createElement("span");
         h.className = "burst-heart";
         h.textContent = symbols[i % symbols.length];
-        const angle = (Math.PI * 2 * i) / 18;
-        const dist = 70 + Math.random() * 105;
+        const angle = (Math.PI * 2 * i) / 16;
+        const dist = 65 + Math.random() * 95;
         h.style.left = x + "px";
         h.style.top = y + "px";
         h.style.setProperty("--dx", Math.cos(angle) * dist + "px");
@@ -500,12 +884,12 @@
     }
 
     const heartsBg = document.getElementById("heartsBg");
-    for (let i = 0; i < 24; i++) {
+    for (let i = 0; i < 22; i++) {
       const heart = document.createElement("span");
       heart.className = "bg-heart";
-      heart.textContent = i % 3 === 0 ? "😍" : "♥";
+      heart.textContent = i % 3 === 0 ? "✦" : "♥";
       heart.style.left = Math.random() * 100 + "%";
-      heart.style.fontSize = (14 + Math.random() * 22) + "px";
+      heart.style.fontSize = (14 + Math.random() * 20) + "px";
       heart.style.animationDuration = (9 + Math.random() * 10) + "s";
       heart.style.animationDelay = (Math.random() * 8) + "s";
       heartsBg.appendChild(heart);
