@@ -45,6 +45,33 @@
       display: none;
     }
 
+    /* ظل اتنين حاضنين بعض في الخلفية */
+    .couple-silhouette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .couple-silhouette svg {
+      width: min(760px, 96vw);
+      height: auto;
+      opacity: 0.17;
+      transform: translateY(34px);
+      filter: drop-shadow(0 0 28px rgba(141, 21, 52, 0.55));
+      transition: opacity 0.9s ease, filter 0.9s ease, transform 0.9s ease;
+    }
+
+    body.lit .couple-silhouette svg {
+      opacity: 0.28;
+      transform: translateY(20px);
+      filter: drop-shadow(0 0 42px rgba(255, 246, 179, 0.22)) drop-shadow(0 0 55px rgba(141, 21, 52, 0.65));
+    }
+
     .light-overlay {
       position: fixed;
       inset: 0;
@@ -270,7 +297,6 @@
       }
     }
 
-    /* معرض الصور الشاعري: مطفي افتراضيًا، وإضاءة بيضاء عند الضغط */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
@@ -388,7 +414,6 @@
       box-shadow: 0 0 14px var(--white-glow);
     }
 
-    /* سماء سوداء مليانة نجوم صفراء فاتحة + 3 نجوم كبار بحروف "هنا" ونقطة نون على شكل قمر */
     .sky-section {
       margin-top: 64px;
     }
@@ -500,7 +525,6 @@
       transform: scale(1);
     }
 
-    /* نقطة حرف النون على شكل قمر هلالي */
     .moon-dot {
       position: absolute;
       top: -18px;
@@ -543,7 +567,6 @@
       box-shadow: 0 0 18px rgba(255, 246, 179, 0.35);
     }
 
-    /* رسالة منبثقة عند اكتمال اسم "هنا" */
     .wish-modal {
       position: fixed;
       inset: 0;
@@ -668,6 +691,29 @@
   </style>
 </head>
 <body>
+  <!-- ظل اتنين حاضنين بعض -->
+  <div class="couple-silhouette" aria-hidden="true">
+    <svg viewBox="0 0 800 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hugGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#8d1534" stop-opacity="0.72" />
+          <stop offset="60%" stop-color="#4b0d1e" stop-opacity="0.58" />
+          <stop offset="100%" stop-color="#050406" stop-opacity="0.1" />
+        </linearGradient>
+      </defs>
+      <!-- رأس الأول -->
+      <circle cx="352" cy="148" r="46" fill="url(#hugGrad)" />
+      <!-- رأس التانية -->
+      <circle cx="442" cy="168" r="39" fill="url(#hugGrad)" />
+      <!-- جسم الأول وحضنه -->
+      <path d="M242 520 C248 360, 272 245, 344 206 C382 190, 424 206, 456 244 C495 288, 520 385, 535 520 Z" fill="url(#hugGrad)" />
+      <!-- جسم التانية في الحضن -->
+      <path d="M368 520 C376 392, 398 292, 448 228 C482 214, 522 246, 548 316 C568 375, 578 446, 588 520 Z" fill="url(#hugGrad)" />
+      <!-- ذراع الحضن الناعم -->
+      <path d="M312 272 C365 304, 434 304, 492 268 C504 261, 514 278, 502 290 C442 336, 362 338, 302 296 C290 287, 300 266, 312 272 Z" fill="url(#hugGrad)" />
+    </svg>
+  </div>
+
   <div class="light-overlay"></div>
   <div class="hearts-bg" id="heartsBg"></div>
 
@@ -773,26 +819,26 @@
     ];
 
     const loveNotes = [
-      "أول نظرة غيّرت كل شيء",
-      "ضحكتك تنوّر عتمة أيامي",
-      "في عينيكِ سكن قلبي",
-      "أجمل صدفة في عمري",
-      "معكِ الوقت يمشي بخفّة",
-      "أنتِ الطمأنينة التي لا تزول",
-      "كل تفصيلة معكِ قصيدة",
-      "نجمة أيامي التي لا تنطفئ",
-      "أحبكِ في كل الفصول",
-      "حضوركِ عيد لا ينتهي",
-      "أقرب الناس إلى روحي",
-      "ملاذي الدافئ دائمًا",
-      "أغنية تتكرر في قلبي",
-      "نصف عمري الأجمل",
-      "وفاؤكِ زينة أيامي",
-      "حكاية أكتبها بحب أبدي",
-      "أجمل ما في الدنيا هنا",
-      "نور يمشي على الأرض",
-      "دعوتي المستجابة",
-      "إلى الأبد... عبد الرحمن لـ هنا"
+      "أول نظرة ليكي قلبت كياني",
+      "ضحكتك بتشيل أي تعب مني",
+      "عنيكي دول بيتي اللي برتاح فيه",
+      "أحلى صدفة حصلتلي في حياتي",
+      "الوقت معاكي بيعدي هوا",
+      "إنتي الأمان اللي عمري ما هلاقيه غير معاكي",
+      "كل تفصيلة فيكي بتخليني أحبك أكتر",
+      "نجمة منورة أيامي ومش بتطفي",
+      "بحبك في كل حالك وفي كل وقت",
+      "وجودك لوحده عيد",
+      "أقرب حد لقلبي وروحي",
+      "حضنك أدفى مكان في الدنيا",
+      "أحلى أغنية شغالة جوه قلبي",
+      "نصي التاني اللي كملني",
+      "جدعنتك وحنيتك بالدنيا كلها",
+      "أجمل حكاية نفسي ماتخلصش",
+      "مفيش زي هنا في الدنيا كلها",
+      "حتة من الجنة ماشية على الأرض",
+      "أحلى دعوة ربنا استجابها ليا",
+      "على طول لبعض... عبد الرحمن لهنا"
     ];
 
     const photoFiles = [
@@ -839,7 +885,6 @@
       poemsGrid.appendChild(card);
     });
 
-    // معرض الصور الشاعري
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightboxImg");
     const lightboxCaption = document.getElementById("lightboxCaption");
@@ -884,7 +929,6 @@
       if (e.target === lightbox) lightbox.classList.remove("open");
     });
 
-    // 3 نجوم كبار تجمع اسم "هنا" مع قمر فوق النون ورسالة منبثقة
     const bigStarBtns = Array.from(document.querySelectorAll(".big-star-btn"));
     const resetSkyBtn = document.getElementById("resetSkyBtn");
     const wishModal = document.getElementById("wishModal");
@@ -921,7 +965,6 @@
       if (e.target === wishModal) wishModal.classList.remove("open");
     });
 
-    // نجوم خلفية صفراء فاتحة في السماء السوداء
     const skyStage = document.getElementById("skyStage");
     const canvas = document.getElementById("starSkyCanvas");
     const ctx = canvas.getContext("2d");
