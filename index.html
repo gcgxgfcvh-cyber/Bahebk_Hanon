@@ -19,6 +19,7 @@
       --white-glow: rgba(255, 255, 255, 0.85);
       --star-pale: #fff6b3;
       --star-glow: rgba(255, 246, 179, 0.85);
+      --beige: #f5e6cc;
       --bg-card: rgba(14, 7, 10, 0.92);
     }
 
@@ -37,7 +38,7 @@
       color: var(--ivory);
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 100px;
+      padding-bottom: 110px;
       transition: background 0.9s ease;
     }
 
@@ -455,20 +456,22 @@
       z-index: 1;
     }
 
+    /* نجوم Hana بترتيب إنجليزي من اليسار لليمين */
     .big-stars-row {
       position: relative;
       z-index: 3;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: clamp(22px, 6vw, 72px);
-      direction: rtl;
+      gap: clamp(14px, 4vw, 42px);
+      direction: ltr;
     }
 
     .big-star-btn {
       position: relative;
-      width: clamp(102px, 24vw, 152px);
-      height: clamp(102px, 24vw, 152px);
+      width: clamp(84px, 19vw, 132px);
+      height: clamp(84px, 19vw, 132px);
       border: none;
       background: transparent;
       cursor: pointer;
@@ -508,8 +511,8 @@
 
     .star-letter {
       position: absolute;
-      font-family: 'Amiri', serif;
-      font-size: clamp(2.6rem, 6.5vw, 4.1rem);
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
       font-weight: 700;
       color: #21070e;
       opacity: 0;
@@ -517,30 +520,11 @@
       transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
       line-height: 1;
-      margin-top: 6px;
     }
 
     .big-star-btn.lit .star-letter {
       opacity: 1;
       transform: scale(1);
-    }
-
-    .moon-dot {
-      position: absolute;
-      top: -18px;
-      left: 50%;
-      transform: translateX(-50%) scale(0.6);
-      font-size: clamp(1.55rem, 3.6vw, 2.2rem);
-      color: #fffbe0;
-      opacity: 0;
-      filter: drop-shadow(0 0 14px #fff6b3);
-      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-    }
-
-    .big-star-btn.lit .moon-dot {
-      opacity: 1;
-      transform: translateX(-50%) scale(1);
     }
 
     .sky-hint {
@@ -688,6 +672,34 @@
       color: var(--ivory-soft);
       font-size: 1rem;
     }
+
+    .final-love {
+      margin-top: 34px;
+      text-align: center;
+      font-family: 'Amiri', serif;
+      font-size: clamp(4.2rem, 14vw, 8.2rem);
+      font-weight: 700;
+      color: var(--beige);
+      line-height: 1.1;
+      user-select: none;
+      animation: pulseBeige 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseBeige {
+      0%, 100% {
+        opacity: 0.28;
+        transform: scale(0.97);
+        text-shadow: 0 0 8px rgba(245, 230, 204, 0.15);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.03);
+        text-shadow:
+          0 0 24px rgba(245, 230, 204, 0.95),
+          0 0 58px rgba(245, 230, 204, 0.72),
+          0 0 96px rgba(141, 21, 52, 0.55);
+      }
+    }
   </style>
 </head>
 <body>
@@ -701,15 +713,10 @@
           <stop offset="100%" stop-color="#050406" stop-opacity="0.1" />
         </linearGradient>
       </defs>
-      <!-- رأس الأول -->
       <circle cx="352" cy="148" r="46" fill="url(#hugGrad)" />
-      <!-- رأس التانية -->
       <circle cx="442" cy="168" r="39" fill="url(#hugGrad)" />
-      <!-- جسم الأول وحضنه -->
       <path d="M242 520 C248 360, 272 245, 344 206 C382 190, 424 206, 456 244 C495 288, 520 385, 535 520 Z" fill="url(#hugGrad)" />
-      <!-- جسم التانية في الحضن -->
       <path d="M368 520 C376 392, 398 292, 448 228 C482 214, 522 246, 548 316 C568 375, 578 446, 588 520 Z" fill="url(#hugGrad)" />
-      <!-- ذراع الحضن الناعم -->
       <path d="M312 272 C365 304, 434 304, 492 268 C504 261, 514 278, 502 290 C442 336, 362 338, 302 296 C290 287, 300 266, 312 272 Z" fill="url(#hugGrad)" />
     </svg>
   </div>
@@ -717,7 +724,6 @@
   <div class="light-overlay"></div>
   <div class="hearts-bg" id="heartsBg"></div>
 
-  <!-- مشغل أغنية مخفي -->
   <audio id="bgAudio" class="hidden-audio" autoplay loop preload="auto">
     <source src="song.mp3" type="audio/mpeg" />
   </audio>
@@ -743,26 +749,32 @@
         <div class="sky-stage" id="skyStage">
           <canvas id="starSkyCanvas" class="sky-canvas" width="820" height="310"></canvas>
           <div class="big-stars-row" id="bigStarsRow">
-            <button class="big-star-btn" type="button" data-letter="هـ" aria-label="نجمة حرف هـ">
+            <button class="big-star-btn" type="button" data-letter="H" aria-label="نجمة حرف H">
               <svg viewBox="0 0 100 100">
                 <polygon class="star-shape" points="50,5 63,34 95,38 71,59 78,91 50,74 22,91 29,59 5,38 37,34" />
               </svg>
-              <span class="star-letter">هـ</span>
+              <span class="star-letter">H</span>
             </button>
 
-            <button class="big-star-btn" type="button" data-letter="ن" data-moon="true" aria-label="نجمة حرف ن">
-              <span class="moon-dot">🌙</span>
+            <button class="big-star-btn" type="button" data-letter="a" aria-label="نجمة حرف a">
               <svg viewBox="0 0 100 100">
                 <polygon class="star-shape" points="50,5 63,34 95,38 71,59 78,91 50,74 22,91 29,59 5,38 37,34" />
               </svg>
-              <span class="star-letter">ن</span>
+              <span class="star-letter">a</span>
             </button>
 
-            <button class="big-star-btn" type="button" data-letter="ا" aria-label="نجمة حرف ا">
+            <button class="big-star-btn" type="button" data-letter="n" aria-label="نجمة حرف n">
               <svg viewBox="0 0 100 100">
                 <polygon class="star-shape" points="50,5 63,34 95,38 71,59 78,91 50,74 22,91 29,59 5,38 37,34" />
               </svg>
-              <span class="star-letter">ا</span>
+              <span class="star-letter">n</span>
+            </button>
+
+            <button class="big-star-btn" type="button" data-letter="a" aria-label="نجمة حرف a الثانية">
+              <svg viewBox="0 0 100 100">
+                <polygon class="star-shape" points="50,5 63,34 95,38 71,59 78,91 50,74 22,91 29,59 5,38 37,34" />
+              </svg>
+              <span class="star-letter">a</span>
             </button>
           </div>
         </div>
@@ -771,9 +783,10 @@
     </section>
 
     <footer>صُمم بحب من عبد الرحمن لـ هنا</footer>
+    <div class="final-love" aria-label="بحبك">بحبك</div>
   </div>
 
-  <!-- رسالة منبثقة عند اكتمال اسم هنا -->
+  <!-- رسالة منبثقة عند اكتمال اسم Hana -->
   <div class="wish-modal" id="wishModal" role="dialog" aria-modal="true">
     <div class="wish-box">
       <div class="wish-moon">🌙 ✨</div>
