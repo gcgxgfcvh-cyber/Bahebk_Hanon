@@ -359,6 +359,15 @@
       overflow: hidden;
     }
 
+    .photo-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 35%, rgba(255, 214, 145, 0.24), rgba(185, 92, 55, 0.18) 72%, rgba(45, 16, 12, 0.34) 100%);
+      mix-blend-mode: screen;
+    }
+
     .photo-item.revealed .photo-media {
       display: block;
       animation: photoLightBurst 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -367,16 +376,16 @@
     @keyframes photoLightBurst {
       0% {
         opacity: 0;
-        filter: brightness(3.6) saturate(1.8) blur(10px);
+        filter: sepia(0.45) saturate(1.9) brightness(3.4) blur(10px);
         transform: scale(0.95);
       }
       55% {
         opacity: 1;
-        filter: brightness(1.85) saturate(1.35) blur(0);
+        filter: sepia(0.32) saturate(1.48) contrast(1.08) brightness(1.75) hue-rotate(-8deg) blur(0);
       }
       100% {
         opacity: 1;
-        filter: brightness(1.18) saturate(1.18) blur(0);
+        filter: sepia(0.28) saturate(1.32) contrast(1.06) brightness(1.14) hue-rotate(-8deg) blur(0);
         transform: scale(1);
       }
     }
@@ -386,6 +395,7 @@
       height: 100%;
       object-fit: cover;
       display: none;
+      filter: sepia(0.28) saturate(1.32) contrast(1.06) brightness(1.08) hue-rotate(-8deg);
     }
 
     .photo-media.has-photo img { display: block; }
@@ -406,6 +416,7 @@
       position: absolute;
       inset-inline: 0;
       bottom: 0;
+      z-index: 2;
       padding: 24px 22px 22px;
       background: linear-gradient(to top, rgba(10, 5, 16, 0.95) 0%, rgba(18, 8, 28, 0.72) 68%, transparent 100%);
       text-align: center;
@@ -693,7 +704,7 @@
     </section>
 
     <footer>صُمم بحب من عبد الرحمن لـ هنا</footer>
-    <div class="final-love" aria-label="هنا">هنا</div>
+    <div class="final-love" aria-label="بحبك">بحبك</div>
   </div>
 
   <div class="wish-modal" id="wishModal" role="dialog" aria-modal="true">
@@ -706,7 +717,7 @@
 
   <script>
     const poems = [
-      { tag: "بحبك", lines: "أحبّكِ جدّاً، وأعرفُ أنّ الطريقَ إلى المستحيلِ طويل\nوأعرفُ أنّكِ ستّ النساءِ، وليسَ لديّ بديل" },
+      { tag: "هنا", lines: "أحبّكِ جدّاً، وأعرفُ أنّ الطريقَ إلى المستحيلِ طويل\nوأعرفُ أنّكِ ستّ النساءِ، وليسَ لديّ بديل" },
       { tag: "يا", lines: "دارت الأيام ومرت، وافتكرنا اللي فات\nوالليالي الحلوة غنّت، للغرام أجمل حكايات" },
       { tag: "هنونه", lines: "على هذه الأرض ما يستحقُّ الحياة\nتردّدُ أبريل، رائحةُ الخبز، وجهُكِ إنّي أُحبّك" },
       { tag: "❤", lines: "رجعوني عنيك لأيامي اللي راحوا\nعلموني أندم على الماضي وجراحه\nاللي شفته قبل ما تشوفك عنيا\nعمر ضايع يحسبوه إزاي عليّا" },
