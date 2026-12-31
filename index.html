@@ -21,7 +21,6 @@
       --line: rgba(244, 216, 158, 0.22);
       --shadow: 0 22px 54px rgba(4, 2, 8, 0.55);
 
-      /* إعدادات عدسة الكاميرا الاحترافية */
       --cam-filter: contrast(1.14) saturate(1.16) brightness(1.05) drop-shadow(0 8px 24px rgba(0, 0, 0, 0.35));
       --raw-filter: none;
     }
@@ -366,7 +365,6 @@
       overflow: hidden;
     }
 
-    /* طبقة Vignette + إضاءة عدسة احترافية */
     .photo-media::after {
       content: "";
       position: absolute;
@@ -510,8 +508,10 @@
       background: #0b0612;
       border: 1px solid rgba(244, 216, 158, 0.18);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 18px;
       padding: 26px 14px;
     }
 
@@ -569,6 +569,25 @@
     }
 
     .moon-btn.lit .moon-letter { opacity: 1; transform: scale(1); }
+
+    .revealed-name-banner {
+      position: relative;
+      z-index: 3;
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      color: #fff6d8;
+      letter-spacing: 0.08em;
+      min-height: 3.4rem;
+      opacity: 0;
+      transform: translateY(8px) scale(0.95);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      text-shadow: 0 0 26px rgba(244, 216, 158, 0.9), 0 0 54px rgba(228, 143, 160, 0.7);
+    }
+
+    .revealed-name-banner.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
 
     .sky-hint {
       color: var(--ink-soft);
@@ -714,23 +733,24 @@
     <section class="sky-section">
       <h2 class="section-title">🌕 سماء الأقمار</h2>
       <div class="moon-sky">
-        <p class="sky-hint">اضغط على الأقمار بالترتيب لتكتمل كلمة «بحبك»</p>
+        <p class="sky-hint">اضغط على الأقمار بالترتيب ليكتمل القمر</p>
         <div class="sky-stage" id="skyStage">
           <canvas id="starSkyCanvas" class="sky-canvas" width="880" height="290"></canvas>
           <div class="moons-row" id="moonsRow">
-            <button class="moon-btn" type="button" data-letter="ب" aria-label="قمر حرف ب">
-              <span class="moon-letter">ب</span>
+            <button class="moon-btn" type="button" data-letter="هـ" aria-label="قمر حرف هـ">
+              <span class="moon-letter">هـ</span>
             </button>
-            <button class="moon-btn" type="button" data-letter="ح" aria-label="قمر حرف ح">
-              <span class="moon-letter">ح</span>
+            <button class="moon-btn" type="button" data-letter="ن" aria-label="قمر حرف ن">
+              <span class="moon-letter">ن</span>
             </button>
-            <button class="moon-btn" type="button" data-letter="ب" aria-label="قمر حرف ب الثانية">
-              <span class="moon-letter">ب</span>
+            <button class="moon-btn" type="button" data-letter="ا" aria-label="قمر حرف ا">
+              <span class="moon-letter">ا</span>
             </button>
-            <button class="moon-btn" type="button" data-letter="ك" aria-label="قمر حرف ك">
-              <span class="moon-letter">ك</span>
+            <button class="moon-btn" type="button" data-letter="♥" aria-label="قمر قلب">
+              <span class="moon-letter">♥</span>
             </button>
           </div>
+          <div class="revealed-name-banner" id="revealedNameBanner" aria-live="polite">هنا ♥</div>
         </div>
         <button class="sky-btn" id="resetSkyBtn" type="button">إعادة إطفاء الأقمار</button>
       </div>
@@ -743,7 +763,7 @@
   <div class="wish-modal" id="wishModal" role="dialog" aria-modal="true">
     <div class="wish-box">
       <div class="wish-moon">🌕 ✨</div>
-      <div class="wish-text">انتي سمائي ونجومي وقمري</div>
+      <div class="wish-text">هنا — انتي سمائي ونجومي وقمري</div>
       <button class="wish-close" id="wishClose" type="button">حبيبي ♥</button>
     </div>
   </div>
@@ -890,12 +910,17 @@
 
     const moonBtns = Array.from(document.querySelectorAll(".moon-btn"));
     const resetSkyBtn = document.getElementById("resetSkyBtn");
+    const revealedNameBanner = document.getElementById("revealedNameBanner");
     const wishModal = document.getElementById("wishModal");
     const wishClose = document.getElementById("wishClose");
     let modalShownForCycle = false;
 
-    function checkAllMoonsLit() {
-      if (moonBtns.every((b) => b.classList.contains("lit")) && !modalShownForCycle) {
+    function syncNameBanner() {
+      const litCount = moonBtns.filter((b) => b.classList.contains("lit")).length;
+      const allLit = litCount === moonBtns.length;
+      revealedNameBanner.classList.toggle("visible", allLit);
+
+      if (allLit && !modalShownForCycle) {
         modalShownForCycle = true;
         setTimeout(() => wishModal.classList.add("open"), 420);
       }
@@ -905,12 +930,13 @@
       btn.addEventListener("click", (e) => {
         btn.classList.toggle("lit");
         spawnHeartBurst(e.clientX, e.clientY, ["🌕", "✦", "✨"]);
-        checkAllMoonsLit();
+        syncNameBanner();
       });
     });
 
     resetSkyBtn.addEventListener("click", () => {
       moonBtns.forEach((b) => b.classList.remove("lit"));
+      revealedNameBanner.classList.remove("visible");
       modalShownForCycle = false;
       wishModal.classList.remove("open");
     });
