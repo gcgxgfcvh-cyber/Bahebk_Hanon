@@ -730,9 +730,16 @@
 
     .video-section { margin-top: 68px; }
 
-    .video-card {
+    .videos-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
       max-width: 780px;
       margin: 0 auto;
+    }
+
+    .video-card {
+      width: 100%;
       padding: 20px;
       border-radius: 32px;
       background: linear-gradient(155deg, rgba(74, 28, 52, 0.82), rgba(28, 10, 21, 0.95));
@@ -1018,10 +1025,17 @@
 
     <section class="video-section" aria-label="عبودة وهنونة😍">
       <h2 class="section-title">عبودة وهنونة😍</h2>
-      <div class="video-card">
-        <video id="memoryVideo" controls preload="metadata">
-          <source src="v21.mp4" type="video/mp4" />
-        </video>
+      <div class="videos-stack">
+        <div class="video-card">
+          <video class="memory-video" controls preload="metadata">
+            <source src="v21.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="video-card">
+          <video class="memory-video" controls preload="metadata">
+            <source src="v22.mp4" type="video/mp4" />
+          </video>
+        </div>
       </div>
     </section>
 
@@ -1204,25 +1218,32 @@
     const audio = document.getElementById("bgAudio");
     const progressFill = document.getElementById("progressFill");
     const toggleLensBtn = document.getElementById("toggleLensBtn");
-    const memoryVideo = document.getElementById("memoryVideo");
+    const memoryVideos = Array.from(document.querySelectorAll(".memory-video"));
     let resumeAudioAfterVideo = false;
 
-    memoryVideo.addEventListener("play", () => {
-      if (!audio.paused) {
-        resumeAudioAfterVideo = true;
-        audio.pause();
-      }
+    const anyVideoPlaying = () => memoryVideos.some((v) => !v.paused && !v.ended);
+
+    memoryVideos.forEach((vid) => {
+      vid.addEventListener("play", () => {
+        memoryVideos.forEach((other) => {
+          if (other !== vid && !other.paused) other.pause();
+        });
+        if (!audio.paused) {
+          resumeAudioAfterVideo = true;
+          audio.pause();
+        }
+      });
+
+      const restoreAudioIfNeeded = () => {
+        if (resumeAudioAfterVideo && !anyVideoPlaying()) {
+          resumeAudioAfterVideo = false;
+          audio.play().catch(() => {});
+        }
+      };
+
+      vid.addEventListener("pause", restoreAudioIfNeeded);
+      vid.addEventListener("ended", restoreAudioIfNeeded);
     });
-
-    const restoreAudioIfNeeded = () => {
-      if (resumeAudioAfterVideo) {
-        resumeAudioAfterVideo = false;
-        audio.play().catch(() => {});
-      }
-    };
-
-    memoryVideo.addEventListener("pause", restoreAudioIfNeeded);
-    memoryVideo.addEventListener("ended", restoreAudioIfNeeded);
 
     toggleLensBtn.addEventListener("click", () => {
       const isRaw = document.body.classList.toggle("raw-photos");
@@ -1255,7 +1276,7 @@
         card.classList.toggle("revealed");
         updateAmbientLighting();
         spawnHeartBurst(e.clientX, e.clientY);
-        if (audio.paused && memoryVideo.paused) audio.play().catch(() => {});
+        if (audio.paused && !anyVideoPlaying()) audio.play().catch(() => {});
       });
 
       poemsGrid.appendChild(card);
@@ -1437,7 +1458,7 @@
 
     window.addEventListener("load", () => audio.play().catch(() => {}));
     document.addEventListener("click", function unlockAudio() {
-      if (memoryVideo.paused) audio.play().catch(() => {});
+      if (!anyVideoPlaying()) audio.play().catch(() => {});
       document.removeEventListener("click", unlockAudio);
     }, { once: true });
   </script>
