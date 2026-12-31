@@ -175,6 +175,62 @@
       font-size: 1.55rem;
     }
 
+    /* عداد قصة الحب */
+    .love-counter-card {
+      margin: 28px auto 0;
+      max-width: 820px;
+      padding: 24px 20px;
+      border-radius: 28px;
+      background: linear-gradient(155deg, rgba(44, 22, 62, 0.72), rgba(16, 9, 24, 0.88));
+      border: 1px solid rgba(244, 216, 158, 0.34);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+    }
+
+    .counter-date-line {
+      font-size: 0.95rem;
+      color: var(--gold);
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(84px, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .counter-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .counter-box {
+      padding: 12px 8px;
+      border-radius: 18px;
+      background: rgba(251, 245, 236, 0.05);
+      border: 1px solid rgba(244, 216, 158, 0.2);
+    }
+
+    .counter-num {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(1.55rem, 3.6vw, 2.3rem);
+      color: #fff6dc;
+      line-height: 1.15;
+      text-shadow: 0 0 16px rgba(244, 216, 158, 0.45);
+    }
+
+    .counter-label {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+
+    .counter-total-days {
+      margin-top: 14px;
+      font-family: 'Scheherazade New', serif;
+      font-size: 1.35rem;
+      color: var(--rose);
+    }
+
     .section-title {
       font-family: 'Aref Ruqaa', serif;
       font-size: clamp(1.9rem, 3.5vw, 2.55rem);
@@ -719,6 +775,39 @@
         عبد الرحمن <span class="heart-sep">♥</span> هنا
       </div>
       <p class="subtitle">ربنا يخليكي ليا يا أجمل بنوته في الدنيا</p>
+
+      <section class="love-counter-card" aria-label="عداد أيام الحب">
+        <div class="counter-date-line">
+          ♥ بدأنا حكايتنا يوم <strong>21 / 8 / 2025</strong> — وبتاريخ اليوم <strong>31 / 12 / 2026</strong> والعد مستمر إلى ما لا نهاية
+        </div>
+        <div class="counter-grid">
+          <div class="counter-box">
+            <div class="counter-num" id="cntYears">0</div>
+            <div class="counter-label">سنة</div>
+          </div>
+          <div class="counter-box">
+            <div class="counter-num" id="cntMonths">0</div>
+            <div class="counter-label">شهر</div>
+          </div>
+          <div class="counter-box">
+            <div class="counter-num" id="cntDays">0</div>
+            <div class="counter-label">يوم</div>
+          </div>
+          <div class="counter-box">
+            <div class="counter-num" id="cntHours">00</div>
+            <div class="counter-label">ساعة</div>
+          </div>
+          <div class="counter-box">
+            <div class="counter-num" id="cntMinutes">00</div>
+            <div class="counter-label">دقيقة</div>
+          </div>
+          <div class="counter-box">
+            <div class="counter-num" id="cntSeconds">00</div>
+            <div class="counter-label">ثانية</div>
+          </div>
+        </div>
+        <div class="counter-total-days" id="cntTotalDays">إجمالي الأيام: 0 يوم ✦ ∞</div>
+      </section>
     </header>
 
     <h2 class="section-title">اضغط على المستطيلات</h2>
@@ -756,7 +845,7 @@
       </div>
     </section>
 
-    <footer>صُمم بحب من عبد الرحمن لـ هنا</footer>
+    <footer>صُمم بحب من عبد الرحمن لـ هنا • منذ 21/8/2025</footer>
     <div class="final-love" aria-label="بحبك">بحبك</div>
   </div>
 
@@ -769,6 +858,47 @@
   </div>
 
   <script>
+    // عداد قصة الحب من 21/8/2025 إلى ما لا نهاية
+    const START_DATE = new Date(2025, 7, 21, 0, 0, 0); // الشهر 7 = أغسطس (0-indexed)
+    const pad2 = (n) => String(n).padStart(2, "0");
+
+    function updateLoveCounter() {
+      const now = new Date();
+      const diffMs = Math.max(0, now.getTime() - START_DATE.getTime());
+      const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+      // حساب السنوات والشهور والأيام بدقة تقويمية
+      let years = now.getFullYear() - START_DATE.getFullYear();
+      let months = now.getMonth() - START_DATE.getMonth();
+      let days = now.getDate() - START_DATE.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        days += prevMonthDays;
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      const hours = now.getHours();
+      const minutes = now.getMinutes();
+      const seconds = now.getSeconds();
+
+      document.getElementById("cntYears").textContent = Math.max(0, years);
+      document.getElementById("cntMonths").textContent = Math.max(0, months);
+      document.getElementById("cntDays").textContent = Math.max(0, days);
+      document.getElementById("cntHours").textContent = pad2(hours);
+      document.getElementById("cntMinutes").textContent = pad2(minutes);
+      document.getElementById("cntSeconds").textContent = pad2(seconds);
+      document.getElementById("cntTotalDays").textContent =
+        `إجمالي الأيام اللي فاتت واحنا مع بعض: ${totalDays.toLocaleString("ar-EG")} يوم ✦ ∞`;
+    }
+
+    updateLoveCounter();
+    setInterval(updateLoveCounter, 1000);
+
     const poems = [
       { tag: "هنا", lines: "أحبّكِ جدّاً، وأعرفُ أنّ الطريقَ إلى المستحيلِ طويل\nوأعرفُ أنّكِ ستّ النساءِ، وليسَ لديّ بديل" },
       { tag: "يا", lines: "دارت الأيام ومرت، وافتكرنا اللي فات\nوالليالي الحلوة غنّت، للغرام أجمل حكايات" },
