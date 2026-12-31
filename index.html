@@ -244,6 +244,51 @@
       color: var(--rose);
     }
 
+    .secret-timer-card {
+      margin: 26px auto 0;
+      max-width: 820px;
+      padding: 22px 20px;
+      border-radius: 28px;
+      background: linear-gradient(155deg, rgba(112, 34, 64, 0.65), rgba(28, 10, 21, 0.92));
+      border: 1.5px solid rgba(243, 194, 153, 0.42);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .secret-timer-label {
+      font-size: 0.95rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .secret-timer-clock {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      color: #fde5ec;
+      letter-spacing: 0.08em;
+      text-shadow: 0 0 22px rgba(214, 104, 133, 0.72);
+    }
+
+    .secret-permanent-box {
+      display: none;
+      margin-top: 14px;
+      padding: 18px 16px;
+      border-radius: 20px;
+      background: rgba(252, 235, 240, 0.08);
+      border: 1px solid var(--gold);
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(1.35rem, 3.4vw, 2rem);
+      color: #fff0f4;
+      line-height: 1.65;
+      text-shadow: 0 0 20px rgba(214, 104, 133, 0.75);
+    }
+
+    .secret-permanent-box.unlocked {
+      display: block;
+      animation: glowReveal 0.65s ease forwards;
+    }
+
     .section-title {
       font-family: 'Aref Ruqaa', serif;
       font-size: clamp(1.9rem, 3.5vw, 2.55rem);
@@ -892,6 +937,14 @@
           <div class="counter-total-days" id="aboudaTotalDays">إجمالي الأيام: 0 يوم ✦ ∞</div>
         </section>
       </div>
+
+      <section class="secret-timer-card" aria-label="عداد رسالة العشرين دقيقة">
+        <div class="secret-timer-label" id="secretTimerLabel">⏳ عداد الرسالة السرية (20 دقيقة)</div>
+        <div class="secret-timer-clock" id="secretTimerClock">20:00</div>
+        <div class="secret-permanent-box" id="secretPermanentBox">
+          ربنا يخليكي ليا يا اجمل بنوته في الدنيا بحبك اوييي❤❤❤❤
+        </div>
+      </section>
     </header>
 
     <h2 class="section-title">اضغط على المستطيلات</h2>
@@ -1020,6 +1073,63 @@
 
     updateCounters();
     setInterval(updateCounters, 1000);
+
+    // عداد 20 دقيقة ثابت ورسالة لا تختفي بعد ظهورها
+    const SECRET_DURATION_MS = 20 * 60 * 1000;
+    const SECRET_END_KEY = "diwan_hana_20m_end_at";
+    const SECRET_UNLOCKED_KEY = "diwan_hana_20m_unlocked";
+
+    const secretTimerLabel = document.getElementById("secretTimerLabel");
+    const secretTimerClock = document.getElementById("secretTimerClock");
+    const secretPermanentBox = document.getElementById("secretPermanentBox");
+    const twentyMinModal = document.getElementById("twentyMinModal");
+    const twentyMinClose = document.getElementById("twentyMinClose");
+
+    let endAt = Number(localStorage.getItem(SECRET_END_KEY));
+    if (!endAt || Number.isNaN(endAt)) {
+      endAt = Date.now() + SECRET_DURATION_MS;
+      localStorage.setItem(SECRET_END_KEY, String(endAt));
+    }
+
+    function unlockSecretMessage(showPopupNow) {
+      localStorage.setItem(SECRET_UNLOCKED_KEY, "1");
+      secretTimerLabel.textContent = "✦ الرسالة فُتحت وتبقى ظاهرة للأبد";
+      secretTimerClock.textContent = "00:00";
+      secretPermanentBox.classList.add("unlocked");
+      if (showPopupNow) {
+        twentyMinModal.classList.add("open");
+        spawnHeartBurst(window.innerWidth / 2, window.innerHeight / 2, ["❤", "🌕", "✨", "♥"]);
+      }
+    }
+
+    function tickSecretTimer() {
+      const alreadyUnlocked = localStorage.getItem(SECRET_UNLOCKED_KEY) === "1";
+      const remainingMs = endAt - Date.now();
+
+      if (alreadyUnlocked || remainingMs <= 0) {
+        const justFinished = !alreadyUnlocked && remainingMs <= 0;
+        unlockSecretMessage(justFinished);
+        return;
+      }
+
+      const totalSec = Math.ceil(remainingMs / 1000);
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      secretTimerClock.textContent = `${pad2(mins)}:${pad2(secs)}`;
+    }
+
+    tickSecretTimer();
+    const secretInterval = setInterval(() => {
+      tickSecretTimer();
+      if (localStorage.getItem(SECRET_UNLOCKED_KEY) === "1") {
+        clearInterval(secretInterval);
+      }
+    }, 500);
+
+    twentyMinClose.addEventListener("click", () => {
+      twentyMinModal.classList.remove("open");
+      secretPermanentBox.classList.add("unlocked");
+    });
 
     const poems = [
       { tag: "هنا", lines: "أحبّكِ جدّاً، وأعرفُ أنّ الطريقَ إلى المستحيلِ طويل\nوأعرفُ أنّكِ ستّ النساءِ، وليسَ لديّ بديل" },
@@ -1195,20 +1305,6 @@
 
     wishClose.addEventListener("click", () => wishModal.classList.remove("open"));
     wishModal.addEventListener("click", (e) => { if (e.target === wishModal) wishModal.classList.remove("open"); });
-
-    // رسالة تفتح تلقائياً بعد 20 دقيقة (20 * 60 * 1000 ms)
-    const twentyMinModal = document.getElementById("twentyMinModal");
-    const twentyMinClose = document.getElementById("twentyMinClose");
-
-    setTimeout(() => {
-      twentyMinModal.classList.add("open");
-      spawnHeartBurst(window.innerWidth / 2, window.innerHeight / 2, ["❤", "🌕", "✨", "♥"]);
-    }, 20 * 60 * 1000);
-
-    twentyMinClose.addEventListener("click", () => twentyMinModal.classList.remove("open"));
-    twentyMinModal.addEventListener("click", (e) => {
-      if (e.target === twentyMinModal) twentyMinModal.classList.remove("open");
-    });
 
     const skyStage = document.getElementById("skyStage");
     const canvas = document.getElementById("starSkyCanvas");
