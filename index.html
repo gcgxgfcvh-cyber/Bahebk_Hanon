@@ -175,7 +175,6 @@
       font-size: 1.55rem;
     }
 
-    /* عدادات قصة الحب وعمر القمر وعيد ميلاد عبودة */
     .counters-stack {
       display: flex;
       flex-direction: column;
@@ -942,6 +941,14 @@
     </div>
   </div>
 
+  <div class="wish-modal" id="twentyMinModal" role="dialog" aria-modal="true" aria-label="رسالة بعد 20 دقيقة">
+    <div class="wish-box">
+      <div class="wish-moon">💌 🌕</div>
+      <div class="wish-text">ربنا يخليكي ليا يا اجمل بنوته في الدنيا بحبك اوييي❤❤❤❤</div>
+      <button class="wish-close" id="twentyMinClose" type="button">يا روحي ♥</button>
+    </div>
+  </div>
+
   <script>
     const START_DATE = new Date(2025, 7, 21, 0, 0, 0); // 21/8/2025
     const BIRTH_DATE = new Date(2010, 5, 21, 0, 0, 0); // 21/6/2010
@@ -1188,6 +1195,20 @@
 
     wishClose.addEventListener("click", () => wishModal.classList.remove("open"));
     wishModal.addEventListener("click", (e) => { if (e.target === wishModal) wishModal.classList.remove("open"); });
+
+    // رسالة تفتح تلقائياً بعد 20 دقيقة (20 * 60 * 1000 ms)
+    const twentyMinModal = document.getElementById("twentyMinModal");
+    const twentyMinClose = document.getElementById("twentyMinClose");
+
+    setTimeout(() => {
+      twentyMinModal.classList.add("open");
+      spawnHeartBurst(window.innerWidth / 2, window.innerHeight / 2, ["❤", "🌕", "✨", "♥"]);
+    }, 20 * 60 * 1000);
+
+    twentyMinClose.addEventListener("click", () => twentyMinModal.classList.remove("open"));
+    twentyMinModal.addEventListener("click", (e) => {
+      if (e.target === twentyMinModal) twentyMinModal.classList.remove("open");
+    });
 
     const skyStage = document.getElementById("skyStage");
     const canvas = document.getElementById("starSkyCanvas");
