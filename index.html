@@ -728,6 +728,27 @@
 
     .sky-btn:hover { background: rgba(214, 104, 133, 0.28); }
 
+    .video-section { margin-top: 68px; }
+
+    .video-card {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px;
+      border-radius: 32px;
+      background: linear-gradient(155deg, rgba(74, 28, 52, 0.82), rgba(28, 10, 21, 0.95));
+      border: 1.5px solid rgba(243, 194, 153, 0.38);
+      box-shadow: var(--shadow);
+    }
+
+    .video-card video {
+      width: 100%;
+      max-height: 540px;
+      border-radius: 22px;
+      display: block;
+      background: #12050c;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
     .wish-modal {
       position: fixed;
       inset: 0;
@@ -995,6 +1016,15 @@
       </div>
     </section>
 
+    <section class="video-section" aria-label="فيديو الذكريات">
+      <h2 class="section-title">🎬 فيديو</h2>
+      <div class="video-card">
+        <video id="memoryVideo" controls preload="metadata">
+          <source src="v21.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </section>
+
     <footer>صُمم بحب من عبد الرحمن لـ هنا • منذ 21/8/2025</footer>
     <div class="final-love" aria-label="بحبك">بحبك</div>
   </div>
@@ -1174,6 +1204,25 @@
     const audio = document.getElementById("bgAudio");
     const progressFill = document.getElementById("progressFill");
     const toggleLensBtn = document.getElementById("toggleLensBtn");
+    const memoryVideo = document.getElementById("memoryVideo");
+    let resumeAudioAfterVideo = false;
+
+    memoryVideo.addEventListener("play", () => {
+      if (!audio.paused) {
+        resumeAudioAfterVideo = true;
+        audio.pause();
+      }
+    });
+
+    const restoreAudioIfNeeded = () => {
+      if (resumeAudioAfterVideo) {
+        resumeAudioAfterVideo = false;
+        audio.play().catch(() => {});
+      }
+    };
+
+    memoryVideo.addEventListener("pause", restoreAudioIfNeeded);
+    memoryVideo.addEventListener("ended", restoreAudioIfNeeded);
 
     toggleLensBtn.addEventListener("click", () => {
       const isRaw = document.body.classList.toggle("raw-photos");
@@ -1206,7 +1255,7 @@
         card.classList.toggle("revealed");
         updateAmbientLighting();
         spawnHeartBurst(e.clientX, e.clientY);
-        if (audio.paused) audio.play().catch(() => {});
+        if (audio.paused && memoryVideo.paused) audio.play().catch(() => {});
       });
 
       poemsGrid.appendChild(card);
@@ -1388,7 +1437,7 @@
 
     window.addEventListener("load", () => audio.play().catch(() => {}));
     document.addEventListener("click", function unlockAudio() {
-      audio.play().catch(() => {});
+      if (memoryVideo.paused) audio.play().catch(() => {});
       document.removeEventListener("click", unlockAudio);
     }, { once: true });
   </script>
