@@ -825,10 +825,10 @@
           <div class="counter-total-days" id="cntTotalDays">إجمالي الأيام: 0 يوم ✦ ∞</div>
         </section>
 
-        <section class="love-counter-card" aria-label="عداد بداية اكتمال القمر">
-          <div class="counter-heading">🌕 بداية اكتمال القمر</div>
+        <section class="love-counter-card" aria-label="موعد اكتمال القمر">
+          <div class="counter-heading">🌕 موعد اكتمال القمر</div>
           <div class="counter-date-line">
-            مولد هنا يوم <strong>21 / 6 / 2010</strong> — والعد مستمر إلى ما لا نهاية
+            <strong>21 / 6 / 2010</strong>
           </div>
           <div class="counter-grid">
             <div class="counter-box">
@@ -963,7 +963,7 @@
       document.getElementById("ageMinutes").textContent = pad2(moonAge.minutes);
       document.getElementById("ageSeconds").textContent = pad2(moonAge.seconds);
       document.getElementById("ageTotalDays").textContent =
-        `إجمالي أيام نور القمر: ${moonAge.totalDays.toLocaleString("ar-EG")} يوم ✦ ∞`;
+        `إجمالي أيام القمر: ${moonAge.totalDays.toLocaleString("ar-EG")} يوم ✦ ∞`;
     }
 
     updateCounters();
