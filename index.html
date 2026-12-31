@@ -175,7 +175,7 @@
       font-size: 1.55rem;
     }
 
-    /* عدادات قصة الحب وعمر القمر */
+    /* عدادات قصة الحب وعمر القمر وعيد ميلاد عبودة */
     .counters-stack {
       display: flex;
       flex-direction: column;
@@ -858,6 +858,40 @@
           </div>
           <div class="counter-total-days" id="ageTotalDays">إجمالي أيام القمر: 0 يوم ✦ ∞</div>
         </section>
+
+        <section class="love-counter-card" aria-label="عيد ميلاد عبودة">
+          <div class="counter-heading">عيد ميلاد عبودة</div>
+          <div class="counter-date-line">
+            <strong>19 / 11 / 2005</strong>
+          </div>
+          <div class="counter-grid">
+            <div class="counter-box">
+              <div class="counter-num" id="aboudaYears">0</div>
+              <div class="counter-label">سنة</div>
+            </div>
+            <div class="counter-box">
+              <div class="counter-num" id="aboudaMonths">0</div>
+              <div class="counter-label">شهر</div>
+            </div>
+            <div class="counter-box">
+              <div class="counter-num" id="aboudaDays">0</div>
+              <div class="counter-label">يوم</div>
+            </div>
+            <div class="counter-box">
+              <div class="counter-num" id="aboudaHours">00</div>
+              <div class="counter-label">ساعة</div>
+            </div>
+            <div class="counter-box">
+              <div class="counter-num" id="aboudaMinutes">00</div>
+              <div class="counter-label">دقيقة</div>
+            </div>
+            <div class="counter-box">
+              <div class="counter-num" id="aboudaSeconds">00</div>
+              <div class="counter-label">ثانية</div>
+            </div>
+          </div>
+          <div class="counter-total-days" id="aboudaTotalDays">إجمالي الأيام: 0 يوم ✦ ∞</div>
+        </section>
       </div>
     </header>
 
@@ -911,6 +945,7 @@
   <script>
     const START_DATE = new Date(2025, 7, 21, 0, 0, 0); // 21/8/2025
     const BIRTH_DATE = new Date(2010, 5, 21, 0, 0, 0); // 21/6/2010
+    const ABOUDA_BIRTH_DATE = new Date(2005, 10, 19, 0, 0, 0); // 19/11/2005
     const pad2 = (n) => String(n).padStart(2, "0");
 
     function computeElapsed(startDate, now) {
@@ -964,6 +999,16 @@
       document.getElementById("ageSeconds").textContent = pad2(moonAge.seconds);
       document.getElementById("ageTotalDays").textContent =
         `إجمالي أيام القمر: ${moonAge.totalDays.toLocaleString("ar-EG")} يوم ✦ ∞`;
+
+      const abouda = computeElapsed(ABOUDA_BIRTH_DATE, now);
+      document.getElementById("aboudaYears").textContent = abouda.years;
+      document.getElementById("aboudaMonths").textContent = abouda.months;
+      document.getElementById("aboudaDays").textContent = abouda.days;
+      document.getElementById("aboudaHours").textContent = pad2(abouda.hours);
+      document.getElementById("aboudaMinutes").textContent = pad2(abouda.minutes);
+      document.getElementById("aboudaSeconds").textContent = pad2(abouda.seconds);
+      document.getElementById("aboudaTotalDays").textContent =
+        `إجمالي الأيام: ${abouda.totalDays.toLocaleString("ar-EG")} يوم ✦ ∞`;
     }
 
     updateCounters();
