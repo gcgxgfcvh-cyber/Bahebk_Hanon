@@ -175,15 +175,29 @@
       font-size: 1.55rem;
     }
 
-    /* عداد قصة الحب */
-    .love-counter-card {
+    /* عدادات قصة الحب وعمر القمر */
+    .counters-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
       margin: 28px auto 0;
       max-width: 820px;
+    }
+
+    .love-counter-card {
       padding: 24px 20px;
       border-radius: 28px;
       background: linear-gradient(155deg, rgba(44, 22, 62, 0.72), rgba(16, 9, 24, 0.88));
       border: 1px solid rgba(244, 216, 158, 0.34);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+    }
+
+    .counter-heading {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      color: #fff6dc;
+      margin-bottom: 6px;
+      text-shadow: 0 0 18px rgba(244, 216, 158, 0.45);
     }
 
     .counter-date-line {
@@ -776,38 +790,75 @@
       </div>
       <p class="subtitle">ربنا يخليكي ليا يا أجمل بنوته في الدنيا</p>
 
-      <section class="love-counter-card" aria-label="عداد أيام الحب">
-        <div class="counter-date-line">
-          ♥ بدأنا حكايتنا يوم <strong>21 / 8 / 2025</strong> — والعد مستمر إلى ما لا نهاية
-        </div>
-        <div class="counter-grid">
-          <div class="counter-box">
-            <div class="counter-num" id="cntYears">0</div>
-            <div class="counter-label">سنة</div>
+      <div class="counters-stack">
+        <section class="love-counter-card" aria-label="عداد أيام الحب">
+          <div class="counter-heading">♥ حكايتنا مع بعض</div>
+          <div class="counter-date-line">
+            بدأنا يوم <strong>21 / 8 / 2025</strong> — والعد مستمر إلى ما لا نهاية
           </div>
-          <div class="counter-box">
-            <div class="counter-num" id="cntMonths">0</div>
-            <div class="counter-label">شهر</div>
+          <div class="counter-grid">
+            <div class="counter-box">
+              <div class="counter-num" id="cntYears">0</div>
+              <div class="counter-label">سنة</div>
+            </div>
+            <div class="counter-box">
+              <div class="counter-num" id="cntMonths">0</div>
+              <div class="counter-label">شهر</div>
+            </div>
+            <div class="counter-box">
+              <div class="counter-num" id="cntDays">0</div>
+              <div class="counter-label">يوم</div>
+            </div>
+            <div class="counter-box">
+              <div class="counter-num" id="cntHours">00</div>
+              <div class="counter-label">ساعة</div>
+            </div>
+            <div class="counter-box">
+              <div class="counter-num" id="cntMinutes">00</div>
+              <div class="counter-label">دقيقة</div>
+            </div>
+            <div class="counter-box">
+              <div class="counter-num" id="cntSeconds">00</div>
+              <div class="counter-label">ثانية</div>
+            </div>
           </div>
-          <div class="counter-box">
-            <div class="counter-num" id="cntDays">0</div>
-            <div class="counter-label">يوم</div>
+          <div class="counter-total-days" id="cntTotalDays">إجمالي الأيام: 0 يوم ✦ ∞</div>
+        </section>
+
+        <section class="love-counter-card" aria-label="عداد بداية اكتمال القمر">
+          <div class="counter-heading">🌕 بداية اكتمال القمر</div>
+          <div class="counter-date-line">
+            مولد هنا يوم <strong>21 / 6 / 2010</strong> — والعد مستمر إلى ما لا نهاية
           </div>
-          <div class="counter-box">
-            <div class="counter-num" id="cntHours">00</div>
-            <div class="counter-label">ساعة</div>
+          <div class="counter-grid">
+            <div class="counter-box">
+              <div class="counter-num" id="ageYears">0</div>
+              <div class="counter-label">سنة</div>
+            </div>
+            <div class="counter-box">
+              <div class="counter-num" id="ageMonths">0</div>
+              <div class="counter-label">شهر</div>
+            </div>
+            <div class="counter-box">
+              <div class="counter-num" id="ageDays">0</div>
+              <div class="counter-label">يوم</div>
+            </div>
+            <div class="counter-box">
+              <div class="counter-num" id="ageHours">00</div>
+              <div class="counter-label">ساعة</div>
+            </div>
+            <div class="counter-box">
+              <div class="counter-num" id="ageMinutes">00</div>
+              <div class="counter-label">دقيقة</div>
+            </div>
+            <div class="counter-box">
+              <div class="counter-num" id="ageSeconds">00</div>
+              <div class="counter-label">ثانية</div>
+            </div>
           </div>
-          <div class="counter-box">
-            <div class="counter-num" id="cntMinutes">00</div>
-            <div class="counter-label">دقيقة</div>
-          </div>
-          <div class="counter-box">
-            <div class="counter-num" id="cntSeconds">00</div>
-            <div class="counter-label">ثانية</div>
-          </div>
-        </div>
-        <div class="counter-total-days" id="cntTotalDays">إجمالي الأيام: 0 يوم ✦ ∞</div>
-      </section>
+          <div class="counter-total-days" id="ageTotalDays">إجمالي أيام القمر: 0 يوم ✦ ∞</div>
+        </section>
+      </div>
     </header>
 
     <h2 class="section-title">اضغط على المستطيلات</h2>
@@ -858,19 +909,17 @@
   </div>
 
   <script>
-    // عداد قصة الحب من 21/8/2025 إلى ما لا نهاية
-    const START_DATE = new Date(2025, 7, 21, 0, 0, 0); // الشهر 7 = أغسطس (0-indexed)
+    const START_DATE = new Date(2025, 7, 21, 0, 0, 0); // 21/8/2025
+    const BIRTH_DATE = new Date(2010, 5, 21, 0, 0, 0); // 21/6/2010
     const pad2 = (n) => String(n).padStart(2, "0");
 
-    function updateLoveCounter() {
-      const now = new Date();
-      const diffMs = Math.max(0, now.getTime() - START_DATE.getTime());
+    function computeElapsed(startDate, now) {
+      const diffMs = Math.max(0, now.getTime() - startDate.getTime());
       const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
 
-      // حساب السنوات والشهور والأيام بدقة تقويمية
-      let years = now.getFullYear() - START_DATE.getFullYear();
-      let months = now.getMonth() - START_DATE.getMonth();
-      let days = now.getDate() - START_DATE.getDate();
+      let years = now.getFullYear() - startDate.getFullYear();
+      let months = now.getMonth() - startDate.getMonth();
+      let days = now.getDate() - startDate.getDate();
 
       if (days < 0) {
         months -= 1;
@@ -882,22 +931,43 @@
         months += 12;
       }
 
-      const hours = now.getHours();
-      const minutes = now.getMinutes();
-      const seconds = now.getSeconds();
-
-      document.getElementById("cntYears").textContent = Math.max(0, years);
-      document.getElementById("cntMonths").textContent = Math.max(0, months);
-      document.getElementById("cntDays").textContent = Math.max(0, days);
-      document.getElementById("cntHours").textContent = pad2(hours);
-      document.getElementById("cntMinutes").textContent = pad2(minutes);
-      document.getElementById("cntSeconds").textContent = pad2(seconds);
-      document.getElementById("cntTotalDays").textContent =
-        `إجمالي الأيام اللي فاتت واحنا مع بعض: ${totalDays.toLocaleString("ar-EG")} يوم ✦ ∞`;
+      return {
+        years: Math.max(0, years),
+        months: Math.max(0, months),
+        days: Math.max(0, days),
+        hours: now.getHours(),
+        minutes: now.getMinutes(),
+        seconds: now.getSeconds(),
+        totalDays
+      };
     }
 
-    updateLoveCounter();
-    setInterval(updateLoveCounter, 1000);
+    function updateCounters() {
+      const now = new Date();
+
+      const love = computeElapsed(START_DATE, now);
+      document.getElementById("cntYears").textContent = love.years;
+      document.getElementById("cntMonths").textContent = love.months;
+      document.getElementById("cntDays").textContent = love.days;
+      document.getElementById("cntHours").textContent = pad2(love.hours);
+      document.getElementById("cntMinutes").textContent = pad2(love.minutes);
+      document.getElementById("cntSeconds").textContent = pad2(love.seconds);
+      document.getElementById("cntTotalDays").textContent =
+        `إجمالي الأيام اللي فاتت واحنا مع بعض: ${love.totalDays.toLocaleString("ar-EG")} يوم ✦ ∞`;
+
+      const moonAge = computeElapsed(BIRTH_DATE, now);
+      document.getElementById("ageYears").textContent = moonAge.years;
+      document.getElementById("ageMonths").textContent = moonAge.months;
+      document.getElementById("ageDays").textContent = moonAge.days;
+      document.getElementById("ageHours").textContent = pad2(moonAge.hours);
+      document.getElementById("ageMinutes").textContent = pad2(moonAge.minutes);
+      document.getElementById("ageSeconds").textContent = pad2(moonAge.seconds);
+      document.getElementById("ageTotalDays").textContent =
+        `إجمالي أيام نور القمر: ${moonAge.totalDays.toLocaleString("ar-EG")} يوم ✦ ∞`;
+    }
+
+    updateCounters();
+    setInterval(updateCounters, 1000);
 
     const poems = [
       { tag: "هنا", lines: "أحبّكِ جدّاً، وأعرفُ أنّ الطريقَ إلى المستحيلِ طويل\nوأعرفُ أنّكِ ستّ النساءِ، وليسَ لديّ بديل" },
