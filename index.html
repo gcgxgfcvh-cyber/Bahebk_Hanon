@@ -41,55 +41,6 @@
       transition: background 0.9s ease;
     }
 
-    /* ألعاب نارية شفافة + عبارة "وصل القمر" فقط وتختفي تلقائياً */
-    .fireworks-layer {
-      position: fixed;
-      inset: 0;
-      z-index: 20000;
-      pointer-events: none;
-      opacity: 1;
-      transition: opacity 0.8s ease;
-    }
-
-    .fireworks-layer.done {
-      opacity: 0;
-    }
-
-    #fireworksCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .moon-arrival-text {
-      position: fixed;
-      inset: 0;
-      z-index: 20001;
-      pointer-events: none;
-      display: grid;
-      place-items: center;
-      font-family: 'Aref Ruqaa', serif;
-      font-size: clamp(3.2rem, 11vw, 6.4rem);
-      font-weight: 700;
-      color: #fff5f8;
-      opacity: 0;
-      transform: scale(0.9);
-      text-shadow:
-        0 0 24px rgba(243, 194, 153, 0.95),
-        0 0 64px rgba(214, 104, 133, 0.88);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .moon-arrival-text.show {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .moon-arrival-text.hide {
-      opacity: 0;
-      transform: scale(1.06);
-    }
-
     .hidden-audio { display: none; }
 
     .progress-ribbon {
@@ -890,11 +841,6 @@
   </style>
 </head>
 <body>
-  <div class="fireworks-layer" id="fireworksLayer" aria-hidden="true">
-    <canvas id="fireworksCanvas"></canvas>
-  </div>
-  <div class="moon-arrival-text" id="moonArrivalText" aria-hidden="true">وصل القمر</div>
-
   <div class="progress-ribbon" aria-hidden="true">
     <div class="progress-fill" id="progressFill"></div>
   </div>
@@ -1114,129 +1060,6 @@
   </div>
 
   <script>
-    // ألعاب نارية فقط بدون شاشة تغطية + ظهور "وصل القمر" ثم اختفاء تلقائي
-    (function runFireworksOnly() {
-      const layer = document.getElementById("fireworksLayer");
-      const canvas = document.getElementById("fireworksCanvas");
-      const title = document.getElementById("moonArrivalText");
-      const ctx = canvas.getContext("2d");
-
-      let w = 0;
-      let h = 0;
-      const rockets = [];
-      const sparks = [];
-      const colors = ["#fff0c2", "#f3c299", "#ff7aa2", "#8fd3ff", "#ffd4e5", "#d4b5ff"];
-
-      function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = Math.floor(w * dpr);
-        canvas.height = Math.floor(h * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      function burst(x, y, color) {
-        const total = 75;
-        for (let i = 0; i < total; i++) {
-          const angle = (Math.PI * 2 * i) / total + (Math.random() * 0.15 - 0.075);
-          const speed = 1.6 + Math.random() * 5.2;
-          sparks.push({
-            x,
-            y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            alpha: 1,
-            decay: 0.015 + Math.random() * 0.014,
-            gravity: 0.055,
-            drag: 0.982,
-            size: 1.5 + Math.random() * 2,
-            color: i % 4 === 0 ? colors[(i + 1) % colors.length] : color
-          });
-        }
-      }
-
-      function launch(xRatio) {
-        const x = w * xRatio;
-        const targetY = h * (0.18 + Math.random() * 0.28);
-        const color = colors[Math.floor(Math.random() * colors.length)];
-        rockets.push({
-          x,
-          y: h + 8,
-          vy: -(Math.sqrt(2 * 0.16 * (h - targetY))),
-          targetY,
-          color
-        });
-      }
-
-      resize();
-      window.addEventListener("resize", resize);
-
-      [0.25, 0.5, 0.75, 0.35, 0.65, 0.5, 0.2, 0.8].forEach((ratio, idx) => {
-        setTimeout(() => launch(ratio), idx * 360);
-      });
-
-      setTimeout(() => title.classList.add("show"), 1850);
-
-      let raf = 0;
-      function frame() {
-        ctx.clearRect(0, 0, w, h);
-
-        for (let i = rockets.length - 1; i >= 0; i--) {
-          const r = rockets[i];
-          r.y += r.vy;
-          r.vy += 0.16;
-          ctx.fillStyle = r.color;
-          ctx.beginPath();
-          ctx.arc(r.x, r.y, 2.4, 0, Math.PI * 2);
-          ctx.fill();
-
-          if (r.vy >= 0 || r.y <= r.targetY) {
-            burst(r.x, r.y, r.color);
-            rockets.splice(i, 1);
-          }
-        }
-
-        for (let i = sparks.length - 1; i >= 0; i--) {
-          const p = sparks[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vx *= p.drag;
-          p.vy = p.vy * p.drag + p.gravity;
-          p.alpha -= p.decay;
-          if (p.alpha <= 0) {
-            sparks.splice(i, 1);
-            continue;
-          }
-          ctx.globalAlpha = Math.max(0, p.alpha);
-          ctx.fillStyle = p.color;
-          ctx.shadowBlur = 12;
-          ctx.shadowColor = p.color;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.shadowBlur = 0;
-        }
-        ctx.globalAlpha = 1;
-
-        raf = requestAnimationFrame(frame);
-      }
-      raf = requestAnimationFrame(frame);
-
-      setTimeout(() => {
-        title.classList.remove("show");
-        title.classList.add("hide");
-        layer.classList.add("done");
-      }, 4200);
-
-      setTimeout(() => {
-        cancelAnimationFrame(raf);
-        window.removeEventListener("resize", resize);
-        layer.remove();
-        title.remove();
-      }, 5100);
-    })();
-
     const START_DATE = new Date(2025, 7, 21, 0, 0, 0); // 21/8/2025
     const BIRTH_DATE = new Date(2010, 5, 21, 0, 0, 0); // 21/6/2010
     const ABOUDA_BIRTH_DATE = new Date(2005, 10, 19, 0, 0, 0); // 19/11/2005
@@ -1521,4 +1344,122 @@
         } else {
           if (typedText.dataset.timerId) {
             clearInterval(Number(typedText.dataset.timerId));
-            typedT
+            typedText.dataset.timerId = "";
+          }
+          typedText.textContent = "";
+          pen.classList.remove("done");
+        }
+      });
+
+      albumStack.appendChild(item);
+    });
+
+    const moonBtns = Array.from(document.querySelectorAll(".moon-btn"));
+    const resetSkyBtn = document.getElementById("resetSkyBtn");
+    const revealedNameBanner = document.getElementById("revealedNameBanner");
+    const wishModal = document.getElementById("wishModal");
+    const wishClose = document.getElementById("wishClose");
+    let modalShownForCycle = false;
+
+    function syncNameBanner() {
+      const litCount = moonBtns.filter((b) => b.classList.contains("lit")).length;
+      const allLit = litCount === moonBtns.length;
+      revealedNameBanner.classList.toggle("visible", allLit);
+
+      if (allLit && !modalShownForCycle) {
+        modalShownForCycle = true;
+        setTimeout(() => wishModal.classList.add("open"), 420);
+      }
+    }
+
+    moonBtns.forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        btn.classList.toggle("lit");
+        spawnHeartBurst(e.clientX, e.clientY, ["🌕", "✦", "✨"]);
+        syncNameBanner();
+      });
+    });
+
+    resetSkyBtn.addEventListener("click", () => {
+      moonBtns.forEach((b) => b.classList.remove("lit"));
+      revealedNameBanner.classList.remove("visible");
+      modalShownForCycle = false;
+      wishModal.classList.remove("open");
+    });
+
+    wishClose.addEventListener("click", () => wishModal.classList.remove("open"));
+    wishModal.addEventListener("click", (e) => { if (e.target === wishModal) wishModal.classList.remove("open"); });
+
+    const skyStage = document.getElementById("skyStage");
+    const canvas = document.getElementById("starSkyCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const bgStars = Array.from({ length: 120 }, () => ({
+      x: Math.random(), y: Math.random(), r: 0.7 + Math.random() * 1.6,
+      phase: Math.random() * Math.PI * 2, speed: 0.015 + Math.random() * 0.03
+    }));
+
+    function resizeCanvas() {
+      const rect = skyStage.getBoundingClientRect();
+      canvas.width = Math.max(300, Math.floor(rect.width));
+      canvas.height = Math.max(220, Math.floor(rect.height));
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    function animateBgSky() {
+      ctx.fillStyle = "#140710";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (const s of bgStars) {
+        s.phase += s.speed;
+        const alpha = 0.22 + 0.52 * (0.5 + 0.5 * Math.sin(s.phase));
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = "#f3c299";
+        ctx.beginPath();
+        ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(animateBgSky);
+    }
+    animateBgSky();
+
+    function spawnHeartBurst(x, y, symbols = ["♥", "🌕", "✨", "♥"]) {
+      for (let i = 0; i < 16; i++) {
+        const h = document.createElement("span");
+        h.className = "burst-heart";
+        h.textContent = symbols[i % symbols.length];
+        const angle = (Math.PI * 2 * i) / 16;
+        const dist = 65 + Math.random() * 95;
+        h.style.left = x + "px";
+        h.style.top = y + "px";
+        h.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+        h.style.setProperty("--dy", Math.sin(angle) * dist + "px");
+        h.style.setProperty("--rot", (Math.random() * 70 - 35) + "deg");
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1250);
+      }
+    }
+
+    const heartsBg = document.getElementById("heartsBg");
+    for (let i = 0; i < 20; i++) {
+      const heart = document.createElement("span");
+      heart.className = "bg-heart";
+      heart.textContent = i % 3 === 0 ? "🌕" : "♥";
+      heart.style.left = Math.random() * 100 + "%";
+      heart.style.fontSize = (14 + Math.random() * 18) + "px";
+      heart.style.animationDuration = (9 + Math.random() * 10) + "s";
+      heart.style.animationDelay = (Math.random() * 8) + "s";
+      heartsBg.appendChild(heart);
+    }
+
+    window.addEventListener("load", () => audio.play().catch(() => {}));
+    document.addEventListener("click", function unlockAudio() {
+      if (!anyVideoPlaying()) audio.play().catch(() => {});
+      document.removeEventListener("click", unlockAudio);
+    }, { once: true });
+  </script>
+</body>
+</html>
