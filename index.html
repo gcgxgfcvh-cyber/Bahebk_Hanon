@@ -96,26 +96,6 @@
         0 0 110px rgba(214, 104, 133, 0.72);
     }
 
-    /* ألعاب نارية احتفالية عند ظهور رسالة عيد الميلاد */
-    .birthday-fireworks-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 15000;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.7s ease;
-    }
-
-    .birthday-fireworks-overlay.active {
-      opacity: 1;
-    }
-
-    #birthdayFireworksCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
     .hidden-audio { display: none; }
 
     .progress-ribbon {
@@ -287,13 +267,8 @@
       gap: 10px;
     }
 
-    .counter-grid.four-cols {
-      grid-template-columns: repeat(4, minmax(84px, 1fr));
-    }
-
     @media (max-width: 680px) {
       .counter-grid { grid-template-columns: repeat(3, 1fr); }
-      .counter-grid.four-cols { grid-template-columns: repeat(2, 1fr); }
     }
 
     .counter-box {
@@ -339,22 +314,15 @@
       font-family: 'Aref Ruqaa', serif;
       font-size: clamp(1.5rem, 3.6vw, 2.1rem);
       color: var(--gold);
-      margin-bottom: 6px;
+      margin-bottom: 10px;
       font-weight: 700;
-    }
-
-    .secret-timer-sub {
-      font-size: 0.95rem;
-      color: var(--ink-soft);
-      margin-bottom: 14px;
     }
 
     .secret-timer-clock {
       font-family: 'Aref Ruqaa', serif;
-      font-size: clamp(1.6rem, 3.8vw, 2.3rem);
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
       color: #fde5ec;
-      margin-top: 12px;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
       text-shadow: 0 0 22px rgba(214, 104, 133, 0.72);
     }
 
@@ -846,7 +814,7 @@
     .wish-modal {
       position: fixed;
       inset: 0;
-      z-index: 16000;
+      z-index: 10001;
       background: rgba(12, 4, 8, 0.86);
       backdrop-filter: blur(8px);
       display: none;
@@ -934,11 +902,6 @@
     <div class="intro-moon-arrival" id="introMoonArrival">
       <div class="intro-moon-title">وصل القمر</div>
     </div>
-  </div>
-
-  <!-- ألعاب نارية احتفالية عند ظهور رسالة عيد الميلاد -->
-  <div class="birthday-fireworks-overlay" id="birthdayFireworksOverlay" aria-hidden="true">
-    <canvas id="birthdayFireworksCanvas"></canvas>
   </div>
 
   <div class="progress-ribbon" aria-hidden="true">
@@ -1081,28 +1044,9 @@
         </section>
       </div>
 
-      <section class="secret-timer-card" aria-label="عداد رسالة 21 / 6 / 2027">
-        <div class="secret-timer-label">🎂 عداد رسالة عيد ميلاد هنا — 21 / 6 / 2027</div>
-        <div class="secret-timer-sub" id="birthdayCountdownSub">الرسالة هتظهر وتضرب ألعاب نارية أول ما العداد يوصل للصفر</div>
-        <div class="counter-grid four-cols" id="birthdayCountdownGrid">
-          <div class="counter-box">
-            <div class="counter-num" id="bdayDays">0</div>
-            <div class="counter-label">يوم</div>
-          </div>
-          <div class="counter-box">
-            <div class="counter-num" id="bdayHours">00</div>
-            <div class="counter-label">ساعة</div>
-          </div>
-          <div class="counter-box">
-            <div class="counter-num" id="bdayMinutes">00</div>
-            <div class="counter-label">دقيقة</div>
-          </div>
-          <div class="counter-box">
-            <div class="counter-num" id="bdaySeconds">00</div>
-            <div class="counter-label">ثانية</div>
-          </div>
-        </div>
-        <div class="secret-timer-clock" id="birthdayDaysClock">جاري الحساب...</div>
+      <section class="secret-timer-card" aria-label="رسالة 21 / 6 / 2027">
+        <div class="secret-timer-label">21 / 6 / 2027</div>
+        <div class="secret-timer-clock" id="birthdayDaysClock">0 يوم</div>
         <div class="secret-permanent-box" id="birthdayPermanentBox"></div>
       </section>
     </header>
@@ -1172,34 +1116,54 @@
 
   <div class="wish-modal" id="birthdayModal" role="dialog" aria-modal="true" aria-label="21 / 6 / 2027">
     <div class="wish-box">
-      <div class="wish-text">🎂 21 / 6 / 2027</div>
+      <div class="wish-text">21 / 6 / 2027</div>
       <div class="wish-letter-body" id="birthdayModalBody"></div>
       <button class="wish-close" id="birthdayModalClose" type="button">يا روحي ♥</button>
     </div>
   </div>
 
   <script>
-    // محرك صوت ألعاب نارية مشترك (Web Audio API بدون ملفات خارجية)
-    const FireworkSound = (() => {
+    // شاشة افتتاحية السماء الواقعية والألعاب النارية بصوت (7 ثواني ثم "وصل القمر" ثم تختفي حتى إعادة فتح الصفحة)
+    (function runIntroSkyFireworks() {
+      const SESSION_KEY = "diwan_hana_intro_sky_seen_v1";
+      const overlay = document.getElementById("introSkyOverlay");
+      const canvas = document.getElementById("introSkyCanvas");
+      const arrivalBox = document.getElementById("introMoonArrival");
+
+      if (!overlay || !canvas) return;
+
+      if (sessionStorage.getItem(SESSION_KEY) === "1") {
+        overlay.remove();
+        return;
+      }
+      sessionStorage.setItem(SESSION_KEY, "1");
+
+      // صوت ألعاب نارية واقعي عبر Web Audio API (بدون ملفات خارجية)
       let audioCtx = null;
       let noiseBuffer = null;
 
-      function ensure() {
+      function ensureFireworkAudio() {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) return null;
-        if (!audioCtx) audioCtx = new AudioContextClass();
-        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
         if (!noiseBuffer) {
-          const length = Math.floor(audioCtx.sampleRate * 1.2);
+          const length = audioCtx.sampleRate * 1.2;
           noiseBuffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
           const data = noiseBuffer.getChannelData(0);
-          for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
+          for (let i = 0; i < length; i++) {
+            data[i] = Math.random() * 2 - 1;
+          }
         }
         return audioCtx;
       }
 
-      function launch() {
-        const ctxAudio = ensure();
+      function playLaunchSound() {
+        const ctxAudio = ensureFireworkAudio();
         if (!ctxAudio || ctxAudio.state !== "running" || !noiseBuffer) return;
 
         const now = ctxAudio.currentTime;
@@ -1214,7 +1178,7 @@
 
         const gain = ctxAudio.createGain();
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.055, now + 0.08);
+        gain.gain.linearRampToValueAtTime(0.06, now + 0.08);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
 
         src.connect(filter);
@@ -1224,8 +1188,8 @@
         src.stop(now + 0.55);
       }
 
-      function explode() {
-        const ctxAudio = ensure();
+      function playExplosionSound() {
+        const ctxAudio = ensureFireworkAudio();
         if (!ctxAudio || ctxAudio.state !== "running" || !noiseBuffer) return;
 
         const now = ctxAudio.currentTime;
@@ -1236,7 +1200,7 @@
         osc.frequency.exponentialRampToValueAtTime(32, now + 0.42);
 
         const oscGain = ctxAudio.createGain();
-        oscGain.gain.setValueAtTime(0.2, now);
+        oscGain.gain.setValueAtTime(0.22, now);
         oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
 
         osc.connect(oscGain);
@@ -1253,7 +1217,7 @@
         filter.frequency.exponentialRampToValueAtTime(360, now + 0.85);
 
         const noiseGain = ctxAudio.createGain();
-        noiseGain.gain.setValueAtTime(0.15, now);
+        noiseGain.gain.setValueAtTime(0.16, now);
         noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
 
         noise.connect(filter);
@@ -1263,26 +1227,8 @@
         noise.stop(now + 0.95);
       }
 
-      return { ensure, launch, explode };
-    })();
-
-    // شاشة افتتاحية السماء الواقعية والألعاب النارية بصوت (7 ثواني ثم "وصل القمر" ثم تختفي حتى إعادة فتح الصفحة)
-    (function runIntroSkyFireworks() {
-      const SESSION_KEY = "diwan_hana_intro_sky_seen_v1";
-      const overlay = document.getElementById("introSkyOverlay");
-      const canvas = document.getElementById("introSkyCanvas");
-      const arrivalBox = document.getElementById("introMoonArrival");
-
-      if (!overlay || !canvas) return;
-
-      if (sessionStorage.getItem(SESSION_KEY) === "1") {
-        overlay.remove();
-        return;
-      }
-      sessionStorage.setItem(SESSION_KEY, "1");
-
-      FireworkSound.ensure();
-      const unlockFireworkAudio = () => FireworkSound.ensure();
+      ensureFireworkAudio();
+      const unlockFireworkAudio = () => ensureFireworkAudio();
       overlay.addEventListener("pointerdown", unlockFireworkAudio, { once: true });
 
       const ctx = canvas.getContext("2d");
@@ -1326,7 +1272,14 @@
 
       const rockets = [];
       const sparks = [];
-      const palette = ["#fff3d6", "#ffd199", "#ff8fb1", "#c9e4ff", "#ffe5ec", "#f6bd60"];
+      const palette = [
+        "#fff3d6",
+        "#ffd199",
+        "#ff8fb1",
+        "#c9e4ff",
+        "#ffe5ec",
+        "#f6bd60"
+      ];
 
       function launchRocket(forceX) {
         const startX = forceX ?? (width * (0.14 + Math.random() * 0.72));
@@ -1340,7 +1293,7 @@
           color: palette[Math.floor(Math.random() * palette.length)],
           trail: []
         });
-        FireworkSound.launch();
+        playLaunchSound();
       }
 
       function explode(x, y, baseColor) {
@@ -1365,7 +1318,7 @@
             glitter: isGlitter
           });
         }
-        FireworkSound.explode();
+        playExplosionSound();
       }
 
       const startTime = performance.now();
@@ -1385,6 +1338,16 @@
         grad.addColorStop(1, "#1b0d1d");
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, width, height);
+
+        const nebula = ctx.createRadialGradient(
+          width * 0.5, height * 0.34, 20,
+          width * 0.5, height * 0.38, Math.max(width, height) * 0.58
+        );
+        nebula.addColorStop(0, "rgba(76, 98, 158, 0.14)");
+        nebula.addColorStop(0.55, "rgba(42, 24, 62, 0.08)");
+        nebula.addColorStop(1, "rgba(3, 5, 13, 0)");
+        ctx.fillStyle = nebula;
+        ctx.fillRect(0, 0, width, height);
       }
 
       function drawStars() {
@@ -1395,6 +1358,17 @@
           ctx.fillStyle = `rgba(${s.color}, ${alpha.toFixed(3)})`;
           ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
           ctx.fill();
+
+          if (s.sparkle && alpha > 0.72) {
+            ctx.strokeStyle = `rgba(${s.color}, ${(alpha * 0.45).toFixed(3)})`;
+            ctx.lineWidth = 0.6;
+            ctx.beginPath();
+            ctx.moveTo(s.x - s.r * 2.6, s.y);
+            ctx.lineTo(s.x + s.r * 2.6, s.y);
+            ctx.moveTo(s.x, s.y - s.r * 2.6);
+            ctx.lineTo(s.x, s.y + s.r * 2.6);
+            ctx.stroke();
+          }
         }
       }
 
@@ -1408,7 +1382,9 @@
 
         if (elapsed < FIREWORKS_DURATION && now - lastLaunch > 420 + Math.random() * 340) {
           launchRocket();
-          if (elapsed > 1400 && elapsed < 5400 && Math.random() < 0.45) launchRocket();
+          if (elapsed > 1400 && elapsed < 5400 && Math.random() < 0.45) {
+            launchRocket();
+          }
           lastLaunch = now;
         }
 
@@ -1418,16 +1394,18 @@
           const r = rockets[i];
           r.trail.push({ x: r.x, y: r.y });
           if (r.trail.length > 9) r.trail.shift();
+
           r.x += r.vx;
           r.y += r.vy;
           r.vy += 0.13;
 
           for (let t = 0; t < r.trail.length; t++) {
             const pt = r.trail[t];
+            const ratio = (t + 1) / r.trail.length;
             ctx.beginPath();
             ctx.fillStyle = r.color;
-            ctx.globalAlpha = ((t + 1) / r.trail.length) * 0.55;
-            ctx.arc(pt.x, pt.y, 1.8 * ((t + 1) / r.trail.length), 0, Math.PI * 2);
+            ctx.globalAlpha = ratio * 0.55;
+            ctx.arc(pt.x, pt.y, 1.8 * ratio, 0, Math.PI * 2);
             ctx.fill();
           }
 
@@ -1477,6 +1455,10 @@
           cancelAnimationFrame(animId);
           window.removeEventListener("resize", resize);
           overlay.removeEventListener("pointerdown", unlockFireworkAudio);
+          if (audioCtx) {
+            audioCtx.close().catch(() => {});
+            audioCtx = null;
+          }
           overlay.classList.add("fade-out");
           setTimeout(() => overlay.remove(), 1000);
           return;
@@ -1488,138 +1470,93 @@
       animId = requestAnimationFrame(frame);
     })();
 
-    // ألعاب نارية احتفالية عند ظهور رسالة عيد الميلاد (لمدة 6 ثواني)
-    function launchBirthdayFireworks(durationMs = 6000) {
-      const overlay = document.getElementById("birthdayFireworksOverlay");
-      const canvas = document.getElementById("birthdayFireworksCanvas");
-      if (!overlay || !canvas) return;
+    const START_DATE = new Date(2025, 7, 21, 0, 0, 0);
+    const BIRTH_DATE = new Date(2010, 5, 21, 0, 0, 0);
+    const ABOUDA_BIRTH_DATE = new Date(2005, 10, 19, 0, 0, 0);
+    const BIRTHDAY_OPEN_DATE = new Date(2027, 5, 21, 0, 0, 0);
+    const pad2 = (n) => String(n).padStart(2, "0");
 
-      FireworkSound.ensure();
-      overlay.classList.add("active");
+    const BIRTHDAY_LETTER = `كل سنة وإنتي طيبة يا هنا، يا أحلى وأغلى حاجة حصلتلي في الدنيا كلها ❤️
 
-      const ctx = canvas.getContext("2d");
-      let width = 0;
-      let height = 0;
-      let dpr = 1;
-      let animId = 0;
-      let stopped = false;
+بجد مش عارف أبدأ منين ولا أقول إيه في يوم زي ده، لأن الكلام مهما كبر ومهما حاولت أرتبه عمره ما هيوفيكي حقك. من يوم ما دخلتي حياتي وأنا حاسس إن الدنيا خدت لون تاني، لون أهدى وأدفى وأجمل بكتير. كنت فاكر إن الأيام بتعدي وخلاص، لحد ما عرفتك وفهمت إن في ناس بتيجي علشان تبقى هي الأيام نفسها، هي السبب في الضحكة اللي بتطلع من غير ما أحس، وهي الأمان اللي برجعله لما الدنيا تضيق.
 
-      function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = Math.floor(width * dpr);
-        canvas.height = Math.floor(height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+بحب فيكي كل حاجة؛ بحب ضحكتك اللي بتشيل أي تعب من جوايا، وبحب زعلك اللي بيخليني عايز أصالحك بأي طريقة، وبحب طيبتك وجدعنتك وحنيتك اللي مفيش زيهم اتنين. وجودك جنبي في أي وقت بيخليني أقوى، وصوتك لوحده قادر يغير مودي في ثانية.
+
+في عيد ميلادك بتمنى ليكي من كل قلبي سنة جديدة مليانة فرح وراحة بال وتحقيق لكل حاجة نفسك فيها. ربنا يبعد عنك أي زعل أو كسرة خاطر، ويكتبلك الخير في كل خطوة بتخطيها، ويفضل ضحكتك منورة الدنيا كلها.
+
+ومهما كبرنا ومهما الأيام جريت، هفضل دايمًا في ضهرك، سندك وحبيبك وأول واحد يقف يفرحلك ويحتفل بيكي. ربنا يخليكي ليا يا أجمل بنوتة في الدنيا، ويفضل عيد ميلادك بالنسبة لي أحلى عيد في السنة كلها.
+
+بحبك أوييي يا هنا، وكل سنة وإنتي معايا ومنورة حياتي ❤️❤️❤️❤️`;
+
+    function computeElapsed(startDate, now) {
+      const diffMs = Math.max(0, now.getTime() - startDate.getTime());
+      const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+      let years = now.getFullYear() - startDate.getFullYear();
+      let months = now.getMonth() - startDate.getMonth();
+      let days = now.getDate() - startDate.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        days += prevMonthDays;
       }
-      resize();
-      window.addEventListener("resize", resize);
-
-      const rockets = [];
-      const sparks = [];
-      const palette = ["#fff3d6", "#ffd199", "#ff759f", "#ffe5ec", "#f6bd60", "#d8e8ff"];
-
-      function addRocket() {
-        rockets.push({
-          x: width * (0.15 + Math.random() * 0.7),
-          y: height + 10,
-          vx: (Math.random() - 0.5) * 1.6,
-          vy: -(8.5 + Math.random() * 3.2),
-          targetY: height * (0.16 + Math.random() * 0.34),
-          color: palette[Math.floor(Math.random() * palette.length)]
-        });
-        FireworkSound.launch();
+      if (months < 0) {
+        years -= 1;
+        months += 12;
       }
 
-      function burst(x, y, color) {
-        const count = 65;
-        for (let i = 0; i < count; i++) {
-          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
-          const speed = 1.8 + Math.random() * 5.2;
-          sparks.push({
-            x,
-            y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            alpha: 1,
-            decay: 0.014 + Math.random() * 0.012,
-            gravity: 0.06,
-            drag: 0.984,
-            size: 1.4 + Math.random() * 1.7,
-            color
-          });
-        }
-        FireworkSound.explode();
-      }
+      return {
+        years: Math.max(0, years),
+        months: Math.max(0, months),
+        days: Math.max(0, days),
+        hours: now.getHours(),
+        minutes: now.getMinutes(),
+        seconds: now.getSeconds(),
+        totalDays
+      };
+    }
 
-      const startTime = performance.now();
-      let lastLaunch = 0;
-      addRocket();
+    function updateCounters() {
+      const now = new Date();
 
-      function tick(now) {
-        if (stopped) return;
-        const elapsed = now - startTime;
+      const love = computeElapsed(START_DATE, now);
+      document.getElementById("cntYears").textContent = love.years;
+      document.getElementById("cntMonths").textContent = love.months;
+      document.getElementById("cntDays").textContent = love.days;
+      document.getElementById("cntHours").textContent = pad2(love.hours);
+      document.getElementById("cntMinutes").textContent = pad2(love.minutes);
+      document.getElementById("cntSeconds").textContent = pad2(love.seconds);
+      document.getElementById("cntTotalDays").textContent =
+        `إجمالي الأيام اللي فاتت واحنا مع بعض: ${love.totalDays.toLocaleString("ar-EG")} يوم ✦ ∞`;
 
-        ctx.clearRect(0, 0, width, height);
+      const moonAge = computeElapsed(BIRTH_DATE, now);
+      document.getElementById("ageYears").textContent = moonAge.years;
+      document.getElementById("ageMonths").textContent = moonAge.months;
+      document.getElementById("ageDays").textContent = moonAge.days;
+      document.getElementById("ageHours").textContent = pad2(moonAge.hours);
+      document.getElementById("ageMinutes").textContent = pad2(moonAge.minutes);
+      document.getElementById("ageSeconds").textContent = pad2(moonAge.seconds);
+      document.getElementById("ageTotalDays").textContent =
+        `إجمالي أيام القمر: ${moonAge.totalDays.toLocaleString("ar-EG")} يوم ✦ ∞`;
 
-        if (elapsed < durationMs - 1400 && now - lastLaunch > 420 + Math.random() * 320) {
-          addRocket();
-          if (Math.random() < 0.45) addRocket();
-          lastLaunch = now;
-        }
+      const abouda = computeElapsed(ABOUDA_BIRTH_DATE, now);
+      document.getElementById("aboudaYears").textContent = abouda.years;
+      document.getElementById("aboudaMonths").textContent = abouda.months;
+      document.getElementById("aboudaDays").textContent = abouda.days;
+      document.getElementById("aboudaHours").textContent = pad2(abouda.hours);
+      document.getElementById("aboudaMinutes").textContent = pad2(abouda.minutes);
+      document.getElementById("aboudaSeconds").textContent = pad2(abouda.seconds);
+      document.getElementById("aboudaTotalDays").textContent =
+        `إجمالي الأيام: ${abouda.totalDays.toLocaleString("ar-EG")} يوم ✦ ∞`;
+    }
 
-        ctx.globalCompositeOperation = "lighter";
+    updateCounters();
+    setInterval(updateCounters, 1000);
 
-        for (let i = rockets.length - 1; i >= 0; i--) {
-          const r = rockets[i];
-          r.x += r.vx;
-          r.y += r.vy;
-          r.vy += 0.13;
-
-          ctx.beginPath();
-          ctx.fillStyle = r.color;
-          ctx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
-          ctx.fill();
-
-          if (r.vy >= -1 || r.y <= r.targetY) {
-            burst(r.x, r.y, r.color);
-            rockets.splice(i, 1);
-          }
-        }
-
-        for (let i = sparks.length - 1; i >= 0; i--) {
-          const p = sparks[i];
-          p.vx *= p.drag;
-          p.vy = p.vy * p.drag + p.gravity;
-          p.x += p.vx;
-          p.y += p.vy;
-          p.alpha -= p.decay;
-
-          if (p.alpha <= 0) {
-            sparks.splice(i, 1);
-            continue;
-          }
-
-          ctx.globalAlpha = Math.max(0, p.alpha);
-          ctx.fillStyle = p.color;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        ctx.globalAlpha = 1;
-        ctx.globalCompositeOperation = "source-over";
-
-        if (elapsed >= durationMs && rockets.length === 0 && sparks.length === 0) {
-          stopped = true;
-          cancelAnimationFrame(animId);
-          window.removeEventListener("resize", resize);
-          ctx.clearRect(0, 0, width, height);
-          overlay.classList.remove("active");
-          return;
-        }
-
-        animId = requestAnimationFrame(tick);
-      }
-
-      animId = requestAnimationFr
+    const BIRTHDAY_UNLOCKED_KEY = "diwan_hana_21_6_2027_unlocked";
+    const birthdayDaysClock = document.getElementById("birthdayDaysClock");
+    const birthdayPermanentBox = document.getElementById("birthdayPermanentBox");
+    const birthdayModal = document.getElementById("birthdayModal");
+    const birthdayModalBody = document.getElementById("birthdayModalBody");
+    const birthdayModalClose = document.getElementById("birthda
