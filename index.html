@@ -41,73 +41,6 @@
       transition: background 0.9s ease;
     }
 
-    /* طبقة الألعاب النارية وعبارة وصل القمر عند فتح اللينك */
-    .welcome-fireworks {
-      position: fixed;
-      inset: 0;
-      z-index: 20000;
-      pointer-events: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at center, rgba(28, 10, 21, 0.42), rgba(12, 4, 8, 0.72));
-      opacity: 1;
-      transition: opacity 0.9s ease;
-    }
-
-    .welcome-fireworks.fade-out {
-      opacity: 0;
-    }
-
-    .welcome-fireworks.hidden {
-      display: none;
-    }
-
-    #fireworksCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .moon-arrival-banner {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      padding: 26px 42px;
-      border-radius: 32px;
-      background: linear-gradient(155deg, rgba(68, 22, 44, 0.72), rgba(20, 7, 15, 0.84));
-      border: 1.5px solid rgba(243, 194, 153, 0.65);
-      box-shadow: 0 0 55px rgba(214, 104, 133, 0.45), 0 0 95px rgba(243, 194, 153, 0.25);
-      backdrop-filter: blur(8px);
-      animation: moonArrivalPop 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .moon-arrival-icon {
-      font-size: clamp(2.6rem, 7vw, 4rem);
-      line-height: 1.1;
-      margin-bottom: 6px;
-      filter: drop-shadow(0 0 22px rgba(243, 194, 153, 0.85));
-    }
-
-    .moon-arrival-text {
-      font-family: 'Aref Ruqaa', serif;
-      font-size: clamp(2.8rem, 8vw, 5.2rem);
-      font-weight: 700;
-      color: #fff2f6;
-      line-height: 1.25;
-      text-shadow:
-        0 0 20px rgba(243, 194, 153, 0.95),
-        0 0 48px rgba(214, 104, 133, 0.85);
-    }
-
-    @keyframes moonArrivalPop {
-      0% { opacity: 0; transform: scale(0.72) translateY(18px); }
-      65% { opacity: 1; transform: scale(1.05) translateY(-4px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
     .hidden-audio { display: none; }
 
     .progress-ribbon {
@@ -908,14 +841,6 @@
   </style>
 </head>
 <body>
-  <div class="welcome-fireworks" id="welcomeFireworks" aria-hidden="true">
-    <canvas id="fireworksCanvas"></canvas>
-    <div class="moon-arrival-banner">
-      <div class="moon-arrival-icon">🌕 ✨</div>
-      <div class="moon-arrival-text">وصل القمر</div>
-    </div>
-  </div>
-
   <div class="progress-ribbon" aria-hidden="true">
     <div class="progress-fill" id="progressFill"></div>
   </div>
@@ -1135,134 +1060,6 @@
   </div>
 
   <script>
-    // ألعاب نارية عند فتح اللينك مع عبارة "وصل القمر"
-    (function launchWelcomeFireworks() {
-      const overlay = document.getElementById("welcomeFireworks");
-      const canvas = document.getElementById("fireworksCanvas");
-      if (!overlay || !canvas) return;
-      const ctx = canvas.getContext("2d");
-
-      const palette = ["#f3c299", "#ff8da8", "#ffe8f0", "#ffd166", "#d66885", "#fff4d6"];
-      const sparks = [];
-      const rockets = [];
-      let animId = 0;
-      let stopped = false;
-
-      function resize() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-      resize();
-      window.addEventListener("resize", resize);
-
-      function explode(x, y, count = 68) {
-        const color = palette[Math.floor(Math.random() * palette.length)];
-        for (let i = 0; i < count; i++) {
-          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
-          const speed = 1.8 + Math.random() * 5.8;
-          sparks.push({
-            x,
-            y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            alpha: 1,
-            decay: 0.014 + Math.random() * 0.014,
-            size: 1.8 + Math.random() * 2.6,
-            color: i % 5 === 0 ? "#fff4d6" : color
-          });
-        }
-      }
-
-      function spawnRocket(targetXRatio) {
-        const startX = canvas.width * (targetXRatio ?? (0.18 + Math.random() * 0.64));
-        const targetY = canvas.height * (0.18 + Math.random() * 0.34);
-        rockets.push({
-          x: startX,
-          y: canvas.height + 12,
-          targetX: startX + (Math.random() - 0.5) * 90,
-          targetY,
-          speed: 9 + Math.random() * 4,
-          color: palette[Math.floor(Math.random() * palette.length)]
-        });
-      }
-
-      // دفعة افتتاحية فورية
-      explode(canvas.width * 0.26, canvas.height * 0.32, 62);
-      explode(canvas.width * 0.74, canvas.height * 0.30, 62);
-      setTimeout(() => spawnRocket(0.5), 220);
-      setTimeout(() => spawnRocket(0.22), 540);
-      setTimeout(() => spawnRocket(0.78), 780);
-      setTimeout(() => spawnRocket(0.38), 1150);
-      setTimeout(() => spawnRocket(0.62), 1480);
-      setTimeout(() => spawnRocket(0.5), 1850);
-
-      function frame() {
-        if (stopped) return;
-        ctx.fillStyle = "rgba(18, 6, 13, 0.22)";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        for (let i = rockets.length - 1; i >= 0; i--) {
-          const r = rockets[i];
-          const dx = r.targetX - r.x;
-          const dy = r.targetY - r.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist <= r.speed) {
-            explode(r.targetX, r.targetY, 74);
-            rockets.splice(i, 1);
-          } else {
-            r.x += (dx / dist) * r.speed;
-            r.y += (dy / dist) * r.speed;
-            ctx.save();
-            ctx.fillStyle = r.color;
-            ctx.shadowBlur = 12;
-            ctx.shadowColor = r.color;
-            ctx.beginPath();
-            ctx.arc(r.x, r.y, 2.8, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-          }
-        }
-
-        for (let i = sparks.length - 1; i >= 0; i--) {
-          const s = sparks[i];
-          s.x += s.vx;
-          s.y += s.vy;
-          s.vx *= 0.985;
-          s.vy = s.vy * 0.985 + 0.065;
-          s.alpha -= s.decay;
-
-          if (s.alpha <= 0) {
-            sparks.splice(i, 1);
-            continue;
-          }
-
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, s.alpha);
-          ctx.fillStyle = s.color;
-          ctx.shadowBlur = 14;
-          ctx.shadowColor = s.color;
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-
-        animId = requestAnimationFrame(frame);
-      }
-
-      frame();
-
-      setTimeout(() => {
-        overlay.classList.add("fade-out");
-        setTimeout(() => {
-          stopped = true;
-          cancelAnimationFrame(animId);
-          window.removeEventListener("resize", resize);
-          overlay.classList.add("hidden");
-        }, 950);
-      }, 3600);
-    })();
-
     const START_DATE = new Date(2025, 7, 21, 0, 0, 0); // 21/8/2025
     const BIRTH_DATE = new Date(2010, 5, 21, 0, 0, 0); // 21/6/2010
     const ABOUDA_BIRTH_DATE = new Date(2005, 10, 19, 0, 0, 0); // 19/11/2005
@@ -1514,4 +1311,155 @@
         <div class="photo-media">
           <span class="lens-tag">85mm • f/1.4</span>
           <img src="${file}" alt="صورة ${idx + 1}" decoding="async" />
-      
+          <div class="photo-fallback">
+            <div><strong>ذكرى #${idx + 1}</strong><br/>${file}</div>
+          </div>
+          <div class="photo-caption-bar">
+            <div class="pen-line">
+              <span class="typed-text"></span>
+              <span class="writing-pen" aria-hidden="true">✒️</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const media = item.querySelector(".photo-media");
+      const img = item.querySelector("img");
+      const typedText = item.querySelector(".typed-text");
+      const pen = item.querySelector(".writing-pen");
+
+      const markLoaded = () => media.classList.add("has-photo");
+      img.addEventListener("load", markLoaded);
+      img.addEventListener("error", () => media.classList.remove("has-photo"));
+      if (img.complete && img.naturalWidth > 0) markLoaded();
+
+      item.addEventListener("click", (e) => {
+        const willReveal = !item.classList.contains("revealed");
+        item.classList.toggle("revealed", willReveal);
+        updateAmbientLighting();
+        spawnHeartBurst(e.clientX, e.clientY, ["✦", "🌕", "✨", "♥"]);
+
+        if (willReveal) {
+          writeWithPen(typedText, pen, loveNotes[idx]);
+        } else {
+          if (typedText.dataset.timerId) {
+            clearInterval(Number(typedText.dataset.timerId));
+            typedText.dataset.timerId = "";
+          }
+          typedText.textContent = "";
+          pen.classList.remove("done");
+        }
+      });
+
+      albumStack.appendChild(item);
+    });
+
+    const moonBtns = Array.from(document.querySelectorAll(".moon-btn"));
+    const resetSkyBtn = document.getElementById("resetSkyBtn");
+    const revealedNameBanner = document.getElementById("revealedNameBanner");
+    const wishModal = document.getElementById("wishModal");
+    const wishClose = document.getElementById("wishClose");
+    let modalShownForCycle = false;
+
+    function syncNameBanner() {
+      const litCount = moonBtns.filter((b) => b.classList.contains("lit")).length;
+      const allLit = litCount === moonBtns.length;
+      revealedNameBanner.classList.toggle("visible", allLit);
+
+      if (allLit && !modalShownForCycle) {
+        modalShownForCycle = true;
+        setTimeout(() => wishModal.classList.add("open"), 420);
+      }
+    }
+
+    moonBtns.forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        btn.classList.toggle("lit");
+        spawnHeartBurst(e.clientX, e.clientY, ["🌕", "✦", "✨"]);
+        syncNameBanner();
+      });
+    });
+
+    resetSkyBtn.addEventListener("click", () => {
+      moonBtns.forEach((b) => b.classList.remove("lit"));
+      revealedNameBanner.classList.remove("visible");
+      modalShownForCycle = false;
+      wishModal.classList.remove("open");
+    });
+
+    wishClose.addEventListener("click", () => wishModal.classList.remove("open"));
+    wishModal.addEventListener("click", (e) => { if (e.target === wishModal) wishModal.classList.remove("open"); });
+
+    const skyStage = document.getElementById("skyStage");
+    const canvas = document.getElementById("starSkyCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const bgStars = Array.from({ length: 120 }, () => ({
+      x: Math.random(), y: Math.random(), r: 0.7 + Math.random() * 1.6,
+      phase: Math.random() * Math.PI * 2, speed: 0.015 + Math.random() * 0.03
+    }));
+
+    function resizeCanvas() {
+      const rect = skyStage.getBoundingClientRect();
+      canvas.width = Math.max(300, Math.floor(rect.width));
+      canvas.height = Math.max(220, Math.floor(rect.height));
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    function animateBgSky() {
+      ctx.fillStyle = "#140710";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (const s of bgStars) {
+        s.phase += s.speed;
+        const alpha = 0.22 + 0.52 * (0.5 + 0.5 * Math.sin(s.phase));
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = "#f3c299";
+        ctx.beginPath();
+        ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(animateBgSky);
+    }
+    animateBgSky();
+
+    function spawnHeartBurst(x, y, symbols = ["♥", "🌕", "✨", "♥"]) {
+      for (let i = 0; i < 16; i++) {
+        const h = document.createElement("span");
+        h.className = "burst-heart";
+        h.textContent = symbols[i % symbols.length];
+        const angle = (Math.PI * 2 * i) / 16;
+        const dist = 65 + Math.random() * 95;
+        h.style.left = x + "px";
+        h.style.top = y + "px";
+        h.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+        h.style.setProperty("--dy", Math.sin(angle) * dist + "px");
+        h.style.setProperty("--rot", (Math.random() * 70 - 35) + "deg");
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1250);
+      }
+    }
+
+    const heartsBg = document.getElementById("heartsBg");
+    for (let i = 0; i < 20; i++) {
+      const heart = document.createElement("span");
+      heart.className = "bg-heart";
+      heart.textContent = i % 3 === 0 ? "🌕" : "♥";
+      heart.style.left = Math.random() * 100 + "%";
+      heart.style.fontSize = (14 + Math.random() * 18) + "px";
+      heart.style.animationDuration = (9 + Math.random() * 10) + "s";
+      heart.style.animationDelay = (Math.random() * 8) + "s";
+      heartsBg.appendChild(heart);
+    }
+
+    window.addEventListener("load", () => audio.play().catch(() => {}));
+    document.addEventListener("click", function unlockAudio() {
+      if (!anyVideoPlaying()) audio.play().catch(() => {});
+      document.removeEventListener("click", unlockAudio);
+    }, { once: true });
+  </script>
+</body>
+</html>
